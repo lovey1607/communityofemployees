@@ -35,7 +35,7 @@ export default function MasterLegalPage() {
         }}
       >
         <Link
-          href="/teams"
+          href="/"
           style={{
             textDecoration: 'none',
             display: 'flex',
