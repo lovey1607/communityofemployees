@@ -1,0 +1,249 @@
+{
+  "venue": {
+    "id": "one-door-down-sushant-lok",
+    "displayName": "One Door Down",
+    "maskedLabel": "Bar & kitchen · Sushant Lok 1",
+    "nameVisibility": "masked",
+    "area": "Sushant Lok 1",
+    "lat": 28.464,
+    "lng": 77.079,
+    "capacityMin": null,
+    "capacityMax": null,
+    "vibeTags": [
+      "bar",
+      "casual"
+    ],
+    "cuisine": [
+      "North Indian",
+      "Asian"
+    ],
+    "photos": [],
+    "avTech": {
+      "mic": null,
+      "projector": null,
+      "speakers": null,
+      "powerForDJ": null
+    },
+    "rules": [],
+    "identifyingTerms": [
+      "One Door Down",
+      "Blush"
+    ]
+  },
+  "source": "PARTY PKG ONE DOOR DOWN.pdf",
+  "validTill": "2026-12-31",
+  "reviewed": false,
+  "reviewNotes": [
+    "Read by OCR — check prices.",
+    "Prices exclude taxes (\"++\").",
+    "Minimum group size not stated."
+  ],
+  "menu": {
+    "startersVeg": [
+      "Dahi ke Kebab",
+      "Exotic Spring Roll",
+      "Veg Seekh Kebab",
+      "Tandoori Soya Chap",
+      "Malai Soya Chap",
+      "Hara Bhara Kebab",
+      "Achari Paneer Tikka",
+      "Farm to Table Pizza",
+      "Chilly Pepper Paneer",
+      "Chilly Mushroom",
+      "Vegetable Salt n Pepper"
+    ],
+    "startersNonVeg": [
+      "Jerk Spiced Chicken Satay",
+      "Tandoori Chicken Tikka",
+      "Chicken Adana",
+      "Fish Finger",
+      "Chicken Tikka Pizza",
+      "Murg Malai Tikka",
+      "Mutton Seekh Kebab",
+      "Lehsuni Murg Tikka",
+      "Thai Basil Pepper Chicken",
+      "Classic Chilly Chicken",
+      "Chicken 65"
+    ],
+    "mainsVeg": [
+      "Yellow Dal Tadka",
+      "Dal Makhani",
+      "Vegetable Jalfrezi",
+      "Matar Mushroom Makhana",
+      "Paneer Makhani",
+      "Paneer Lababdar",
+      "Kadhai Paneer",
+      "Red & White Sauce Pasta",
+      "Veg Biryani",
+      "Thai Green Curry"
+    ],
+    "mainsNonVeg": [
+      "Butter Chicken",
+      "Murg Kali Mirchi",
+      "Kadhai Chicken",
+      "Coconut Fish Curry",
+      "Lamb Rogan Josh",
+      "Chicken Biryani",
+      "Thai Red Curry Chicken"
+    ],
+    "sides": [],
+    "desserts": [
+      "1 dessert"
+    ]
+  },
+  "packages": [
+    {
+      "id": "odd-silver",
+      "name": "Blush silver (food & soft)",
+      "pricePerHead": 1599,
+      "taxesIncluded": false,
+      "drinkTier": "mocktail",
+      "minPax": null,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 2,
+        "startersNonVeg": 2,
+        "mainsVeg": 2,
+        "mainsNonVeg": 2,
+        "desserts": 1
+      },
+      "drinks": [
+        "Mocktails",
+        "Aerated drinks"
+      ],
+      "inclusions": [
+        "1 munchie"
+      ]
+    },
+    {
+      "id": "odd-deluxe",
+      "name": "Deluxe",
+      "pricePerHead": 2499,
+      "taxesIncluded": false,
+      "drinkTier": "imfl",
+      "minPax": null,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 2,
+        "startersNonVeg": 2,
+        "mainsVeg": 2,
+        "mainsNonVeg": 2,
+        "desserts": 1
+      },
+      "drinks": [
+        "Ballantine's / JW Red",
+        "Absolut",
+        "Gordon's",
+        "Bacardi / Old Monk",
+        "Beer",
+        "Sula wine",
+        "Cocktails",
+        "Mocktails"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "odd-premium",
+      "name": "Premium",
+      "pricePerHead": 2999,
+      "taxesIncluded": false,
+      "drinkTier": "imfl",
+      "minPax": null,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 3,
+        "startersNonVeg": 3,
+        "mainsVeg": 2,
+        "mainsNonVeg": 2,
+        "desserts": 1
+      },
+      "drinks": [
+        "Jameson / Red Label / Ballantine's",
+        "Absolut",
+        "Gordon's / Beefeater",
+        "Bacardi / Old Monk",
+        "Beer",
+        "Sula wine",
+        "Cocktails",
+        "Mocktails"
+      ],
+      "inclusions": [
+        "1 munchie"
+      ]
+    },
+    {
+      "id": "odd-exquisite",
+      "name": "Exquisite premium",
+      "pricePerHead": 3800,
+      "taxesIncluded": false,
+      "drinkTier": "premium",
+      "minPax": null,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 4,
+        "startersNonVeg": 4,
+        "mainsVeg": 2,
+        "mainsNonVeg": 2,
+        "desserts": 1
+      },
+      "drinks": [
+        "Chivas 12 / JW Black",
+        "Jack Daniel's / Jim Beam / Jameson",
+        "Absolut",
+        "Gordon's / Beefeater",
+        "Beer",
+        "Imported wine"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "odd-platinum",
+      "name": "Platinum premium",
+      "pricePerHead": 4400,
+      "taxesIncluded": false,
+      "drinkTier": "premium",
+      "minPax": null,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 4,
+        "startersNonVeg": 4,
+        "mainsVeg": 2,
+        "mainsNonVeg": 2,
+        "desserts": 1
+      },
+      "drinks": [
+        "Glenlivet 12 / Glenfiddich 12",
+        "Chivas 12 / JW Black",
+        "Grey Goose / Absolut",
+        "Beer",
+        "Imported wine"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "odd-super",
+      "name": "Super premium",
+      "pricePerHead": 5500,
+      "taxesIncluded": false,
+      "drinkTier": "premium",
+      "minPax": null,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 5,
+        "startersNonVeg": 5,
+        "mainsVeg": 3,
+        "mainsNonVeg": 3,
+        "desserts": 2
+      },
+      "drinks": [
+        "JW Gold / Chivas 15",
+        "Jack Daniel's / Gentleman Jack",
+        "Beluga / Grey Goose",
+        "Hendrick's / Roku",
+        "Bacardi Ocho",
+        "Imported wine"
+      ],
+      "inclusions": []
+    }
+  ]
+}

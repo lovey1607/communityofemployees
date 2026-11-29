@@ -49,3 +49,9 @@ next-env.d.ts
 /.pgsql
 seed/generated-logins.json
 .env.neon
+
+# Venue menu PDFs carry names, logos and exact prices — never commit or serve them.
+data/menus/*.pdf
+data/menus/extracted/
+
+research/screenshots/

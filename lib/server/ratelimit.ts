@@ -26,6 +26,13 @@ export const RATE_LIMITS = {
   bidCreate: { name: 'bid-create', limit: 60, windowSeconds: 3600 },
   review: { name: 'review', limit: 20, windowSeconds: 3600 },
   publicRead: { name: 'public-read', limit: 300, windowSeconds: 300 },
+  // Offices share one public IP, so voters are limited by device token / email
+  // hash; the IP ceiling is deliberately generous.
+  pollVote: { name: 'poll-vote', limit: 30, windowSeconds: 3600 },
+  pollVoteIp: { name: 'poll-vote-ip', limit: 1500, windowSeconds: 3600 },
+  pollOtp: { name: 'poll-otp', limit: 5, windowSeconds: 3600 },
+  pollOtpIp: { name: 'poll-otp-ip', limit: 400, windowSeconds: 3600 },
+  pollCreate: { name: 'poll-create', limit: 30, windowSeconds: 3600 },
 } as const satisfies Record<string, RateLimitRule>;
 
 export interface RateLimitResult {

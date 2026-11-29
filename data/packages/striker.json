@@ -1,0 +1,182 @@
+{
+  "venue": {
+    "id": "striker",
+    "displayName": "Striker",
+    "maskedLabel": "Sports bar & lounge · Gurgaon",
+    "nameVisibility": "masked",
+    "area": "Gurgaon",
+    "lat": null,
+    "lng": null,
+    "capacityMin": 15,
+    "capacityMax": null,
+    "vibeTags": [
+      "sports bar",
+      "big screens",
+      "casual"
+    ],
+    "cuisine": [
+      "North Indian",
+      "Chinese"
+    ],
+    "photos": [],
+    "avTech": {
+      "mic": null,
+      "projector": null,
+      "speakers": null,
+      "powerForDJ": null
+    },
+    "rules": [],
+    "identifyingTerms": [
+      "Striker"
+    ]
+  },
+  "source": "STRIKER_PARTY_PACKAGES.pdf",
+  "validTill": "2026-12-31",
+  "reviewed": false,
+  "reviewNotes": [
+    "Area not in the PDF — confirm.",
+    "Tax treatment not stated — confirm whether prices include GST.",
+    "Dish list not in the PDF text (only course counts)."
+  ],
+  "menu": {
+    "startersVeg": [],
+    "startersNonVeg": [],
+    "mainsVeg": [],
+    "mainsNonVeg": [],
+    "sides": [
+      "Steam rice / Hakka noodles",
+      "Assorted breads"
+    ],
+    "desserts": []
+  },
+  "packages": [
+    {
+      "id": "striker-food",
+      "name": "Food package",
+      "pricePerHead": 1799,
+      "taxesIncluded": false,
+      "drinkTier": "mocktail",
+      "minPax": 15,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 3,
+        "startersNonVeg": 3,
+        "mainsVeg": 2,
+        "mainsNonVeg": 2,
+        "desserts": 1
+      },
+      "drinks": [
+        "Canned juices",
+        "Mocktails",
+        "Aerated drinks"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "striker-deluxe",
+      "name": "Deluxe",
+      "pricePerHead": 2499,
+      "taxesIncluded": false,
+      "drinkTier": "imfl",
+      "minPax": 15,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 3,
+        "startersNonVeg": 3,
+        "mainsVeg": 2,
+        "mainsNonVeg": 2,
+        "desserts": 1
+      },
+      "drinks": [
+        "Teacher's / Red Label / 100 Pipers / Ballantine's (any 2)",
+        "Smirnoff / Absolut",
+        "Gordon's",
+        "Bacardi / Old Monk",
+        "Domestic wine",
+        "Tap beer",
+        "Cocktails",
+        "Mocktails",
+        "Juices",
+        "Aerated drinks"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "striker-premium",
+      "name": "Premium",
+      "pricePerHead": 2899,
+      "taxesIncluded": false,
+      "drinkTier": "premium",
+      "minPax": 15,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 3,
+        "startersNonVeg": 3,
+        "mainsVeg": 2,
+        "mainsNonVeg": 2,
+        "desserts": 1
+      },
+      "drinks": [
+        "JW Black / Chivas 12 / Dewar's 12 (any 2)",
+        "Jim Beam White",
+        "Absolut",
+        "Tanqueray / Zoya",
+        "Imported wine",
+        "Tap beer",
+        "Cocktails"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "striker-super",
+      "name": "Super premium",
+      "pricePerHead": 3499,
+      "taxesIncluded": false,
+      "drinkTier": "premium",
+      "minPax": 15,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 4,
+        "startersNonVeg": 4,
+        "mainsVeg": 2,
+        "mainsNonVeg": 2,
+        "desserts": 1
+      },
+      "drinks": [
+        "Glenlivet 12 / Glenfiddich 12",
+        "Jack Daniel's",
+        "Grey Goose",
+        "Bombay Sapphire",
+        "Imported wine",
+        "Tap beer",
+        "Cocktails"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "striker-platinum",
+      "name": "Platinum premium",
+      "pricePerHead": 4499,
+      "taxesIncluded": false,
+      "drinkTier": "premium",
+      "minPax": 15,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 3,
+        "startersNonVeg": 3,
+        "mainsVeg": 3,
+        "mainsNonVeg": 3,
+        "desserts": 1
+      },
+      "drinks": [
+        "Glenlivet 15 / Glenfiddich 15",
+        "Jack Daniel's",
+        "Belvedere / Grey Goose",
+        "Roku / Hendrick's",
+        "Imported wine",
+        "Cocktails"
+      ],
+      "inclusions": []
+    }
+  ]
+}

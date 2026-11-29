@@ -12,13 +12,13 @@ import { AuthModal } from '@/components/auth/AuthModal';
 import { SessionProvider } from '@/components/SessionProvider';
 
 export const metadata: Metadata = {
-  title: 'COE Portal — Community of Employees',
+  title: 'Plan your team party in Gurgaon — team votes, all-inclusive prices | COE',
   description:
-    'The enterprise B2B live reverse-bidding marketplace connecting corporate teams with verified vendors for sports, events, offsites, gifts, and merchandise.',
-  keywords: 'corporate events, employee benefits, B2B marketplace, reverse bidding, DLF Cyber City',
+    'Got handed the team party? Brief once, shortlist venues near your office, let your team vote anonymously, and get the final all-inclusive price for your top 2. Free for teams.',
+  keywords: 'team party Gurgaon, office party venues, corporate party package, team outing Gurgaon, Cyber City party',
   openGraph: {
-    title: 'COE Portal — Community of Employees',
-    description: 'Enterprise corporate procurement marketplace',
+    title: 'Plan your team party in Gurgaon | COE',
+    description: 'Shortlist → your team votes → final price for your top 2.',
     type: 'website',
   },
 };

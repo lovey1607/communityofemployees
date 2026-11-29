@@ -246,3 +246,75 @@ export type VendorProfileRow = typeof vendorProfiles.$inferSelect;
 export type RfpRow = typeof rfps.$inferSelect;
 export type BidRow = typeof bids.$inferSelect;
 export type VendorReviewRow = typeof vendorReviews.$inferSelect;
+
+// ─── Team Party Planner (drizzle/0003_party_planner.sql) ───────────────
+
+export const polls = pgTable('polls', {
+  id: text('id').primaryKey(),
+  slug: text('slug').notNull(),
+  organiserUserId: text('organiser_user_id').notNull(),
+  companyDomain: text('company_domain').notNull(),
+  title: text('title').notNull().default(''),
+  brief: jsonb('brief').$type<Record<string, unknown>>().notNull().default({}),
+  votingMode: text('voting_mode').$type<'open' | 'company_email'>().notNull().default('open'),
+  questions: jsonb('questions').$type<Record<string, boolean>>().notNull().default({}),
+  expectedHeadcount: integer('expected_headcount').notNull().default(0),
+  closesAt: timestamp('closes_at', { withTimezone: true }),
+  status: text('status').$type<'draft' | 'live' | 'closed' | 'handed_to_coe'>().notNull().default('draft'),
+  resultsSnapshot: jsonb('results_snapshot').$type<Record<string, unknown> | null>(),
+  publishedAt: timestamp('published_at', { withTimezone: true }),
+  closedAt: timestamp('closed_at', { withTimezone: true }),
+  leadSeenAt: timestamp('lead_seen_at', { withTimezone: true }),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const pollOptions = pgTable('poll_options', {
+  id: text('id').primaryKey(),
+  pollId: text('poll_id').notNull(),
+  packageId: text('package_id').notNull(),
+  position: integer('position').notNull().default(0),
+});
+
+export const pollResponses = pgTable('poll_responses', {
+  id: text('id').primaryKey(),
+  pollId: text('poll_id').notNull(),
+  voterKeyHash: text('voter_key_hash').notNull(),
+  attending: text('attending').$type<'yes' | 'no' | 'maybe'>().notNull(),
+  venueVotes: jsonb('venue_votes').$type<{ liked?: string[]; favourite?: string | null }>().notNull().default({}),
+  foodPref: text('food_pref'),
+  drinksPref: text('drinks_pref'),
+  dressCodeVote: text('dress_code_vote'),
+  activityVotes: jsonb('activity_votes').$type<string[]>().notNull().default([]),
+  needsCab: boolean('needs_cab').notNull().default(false),
+  dropArea: text('drop_area'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const pollOffers = pgTable('poll_offers', {
+  id: text('id').primaryKey(),
+  pollId: text('poll_id').notNull(),
+  packageId: text('package_id').notNull(),
+  finalPricePerHead: integer('final_price_per_head').notNull(),
+  total: integer('total').notNull(),
+  itemisation: jsonb('itemisation').$type<{ label: string; amount: number }[]>().notNull().default([]),
+  validTill: text('valid_till').notNull(),
+  enteredByAdminId: text('entered_by_admin_id').notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const emailOtps = pgTable('email_otps', {
+  id: text('id').primaryKey(),
+  emailHash: text('email_hash').notNull(),
+  pollId: text('poll_id').notNull(),
+  codeHash: text('code_hash').notNull(),
+  attempts: integer('attempts').notNull().default(0),
+  expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+  consumedAt: timestamp('consumed_at', { withTimezone: true }),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+export type PollRow = typeof polls.$inferSelect;
+export type PollResponseRow = typeof pollResponses.$inferSelect;
+export type PollOfferRow = typeof pollOffers.$inferSelect;

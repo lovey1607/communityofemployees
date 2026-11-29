@@ -1,0 +1,305 @@
+{
+  "venue": {
+    "id": "manhattan-brewery-golf-course-road",
+    "displayName": "Manhattan Bar & Brewery",
+    "maskedLabel": "Microbrewery & bar · Golf Course Road (Sector 43)",
+    "nameVisibility": "masked",
+    "area": "Golf Course Road (Sector 43)",
+    "lat": 28.459,
+    "lng": 77.095,
+    "capacityMin": null,
+    "capacityMax": null,
+    "vibeTags": [
+      "microbrewery",
+      "live screens",
+      "casual"
+    ],
+    "cuisine": [
+      "North Indian",
+      "Asian",
+      "Continental"
+    ],
+    "photos": [],
+    "avTech": {
+      "mic": null,
+      "projector": null,
+      "speakers": null,
+      "powerForDJ": null
+    },
+    "rules": [],
+    "identifyingTerms": [
+      "Manhattan"
+    ]
+  },
+  "source": "MANHATTAN_UPDATED_PARTY_PACKAGE_v1.pdf",
+  "validTill": "2026-12-31",
+  "reviewed": false,
+  "reviewNotes": [
+    "Read by OCR (scanned PDF) — check every price.",
+    "Silver price read as 2,700 — confirm.",
+    "Third package name unreadable — named \"Brewed + IMFL\" here.",
+    "Minimum group size not stated.",
+    "Prices printed as all inclusive."
+  ],
+  "menu": {
+    "startersVeg": [
+      "Paneer Tikka",
+      "Veg Spring Roll",
+      "Hara Bhara Kebab",
+      "Tandoori Soya Chaap",
+      "Veg Pizza",
+      "Pita with Hummus",
+      "Dahi Ke Kebab",
+      "Chilli Garlic Mushroom",
+      "Gobhi Manchurian",
+      "Crispy Corn",
+      "Chilli Potato"
+    ],
+    "startersNonVeg": [
+      "Chicken Malai Tikka",
+      "Chicken Lollipop",
+      "Chilli Fish",
+      "BBQ Chicken Wings",
+      "Tangri Kebab",
+      "Chilli Chicken",
+      "Chicken Seekh Kebab",
+      "Chicken 65",
+      "Fish Finger",
+      "Chicken Tikka",
+      "Chicken Popcorn"
+    ],
+    "mainsVeg": [
+      "Paneer Makhani",
+      "Paneer Butter Masala",
+      "Kadhai Paneer",
+      "Dal Tadka",
+      "Dal Makhani",
+      "Veg Risotto",
+      "Thai Veg Curry",
+      "Veg Fried Rice"
+    ],
+    "mainsNonVeg": [
+      "Murg Tikka Makhani",
+      "Kadhai Murg",
+      "Chicken Curry",
+      "Chicken Risotto",
+      "Thai Chicken Curry",
+      "Chicken Biryani",
+      "Chicken Pasta"
+    ],
+    "sides": [
+      "Rice",
+      "Indian breads"
+    ],
+    "desserts": [
+      "Chocolate Brownie with Ice Cream"
+    ]
+  },
+  "packages": [
+    {
+      "id": "mbb-food",
+      "name": "Food & mocktails",
+      "pricePerHead": 1800,
+      "taxesIncluded": true,
+      "drinkTier": "mocktail",
+      "minPax": null,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 3,
+        "startersNonVeg": 3,
+        "mainsVeg": 2,
+        "mainsNonVeg": 2,
+        "desserts": 0
+      },
+      "drinks": [
+        "Mocktails",
+        "Juices",
+        "Aerated drinks"
+      ],
+      "inclusions": [],
+      "notAvailableOn": [
+        "Fri",
+        "Sat"
+      ]
+    },
+    {
+      "id": "mbb-brew",
+      "name": "Freshly brewed",
+      "pricePerHead": 2200,
+      "taxesIncluded": true,
+      "drinkTier": "beer",
+      "minPax": null,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 3,
+        "startersNonVeg": 3,
+        "mainsVeg": 2,
+        "mainsNonVeg": 2,
+        "desserts": 1
+      },
+      "drinks": [
+        "All 4 house-brewed beers",
+        "Mocktails",
+        "Juices",
+        "Aerated drinks"
+      ],
+      "inclusions": [],
+      "notAvailableOn": [
+        "Sat"
+      ]
+    },
+    {
+      "id": "mbb-brew-imfl",
+      "name": "Brewed + IMFL",
+      "pricePerHead": 2400,
+      "taxesIncluded": true,
+      "drinkTier": "imfl",
+      "minPax": null,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 3,
+        "startersNonVeg": 3,
+        "mainsVeg": 2,
+        "mainsNonVeg": 2,
+        "desserts": 1
+      },
+      "drinks": [
+        "100 Pipers / Red Label / Dewar's (any 2)",
+        "Smirnoff",
+        "Bacardi / Old Monk",
+        "House-brewed beers",
+        "Mocktails",
+        "Juices",
+        "Aerated drinks"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "mbb-silver",
+      "name": "Silver",
+      "pricePerHead": 2700,
+      "taxesIncluded": true,
+      "drinkTier": "imfl",
+      "minPax": null,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 4,
+        "startersNonVeg": 4,
+        "mainsVeg": 3,
+        "mainsNonVeg": 3,
+        "desserts": 1
+      },
+      "drinks": [
+        "Jameson / Ballantine's / Teacher's 50 / Jim Beam (any 2)",
+        "Absolut",
+        "Beefeater",
+        "Bacardi / Old Monk",
+        "Jacob's Creek wine",
+        "House-brewed beers",
+        "Cocktails",
+        "Mocktails",
+        "Juices",
+        "Aerated drinks"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "mbb-custom",
+      "name": "Custom",
+      "pricePerHead": 3200,
+      "taxesIncluded": true,
+      "drinkTier": "premium",
+      "minPax": null,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 4,
+        "startersNonVeg": 4,
+        "mainsVeg": 3,
+        "mainsNonVeg": 3,
+        "desserts": 1
+      },
+      "drinks": [
+        "Chivas 12 / JW Black / Jack Daniel's (any 2)",
+        "Grey Goose & Absolut",
+        "Bombay Sapphire",
+        "Bacardi / Old Monk",
+        "Jacob's Creek wine",
+        "House-brewed beers"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "mbb-gold",
+      "name": "Gold",
+      "pricePerHead": 3600,
+      "taxesIncluded": true,
+      "drinkTier": "premium",
+      "minPax": null,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 4,
+        "startersNonVeg": 4,
+        "mainsVeg": 3,
+        "mainsNonVeg": 3,
+        "desserts": 1
+      },
+      "drinks": [
+        "Glenlivet 12 / Singleton / Chivas 12 / JW Black / JD / Maker's Mark / Glenfiddich 12 (any 3)",
+        "Grey Goose & Absolut",
+        "Bombay Sapphire",
+        "Jacob's Creek wine",
+        "House-brewed beers",
+        "Cocktails"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "mbb-platinum",
+      "name": "Platinum",
+      "pricePerHead": 4200,
+      "taxesIncluded": true,
+      "drinkTier": "premium",
+      "minPax": null,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 5,
+        "startersNonVeg": 5,
+        "mainsVeg": 4,
+        "mainsNonVeg": 4,
+        "desserts": 1
+      },
+      "drinks": [
+        "Glenfiddich 12 / Aberfeldy 12 / Glenlivet 12 / Double Black / Monkey Shoulder (any 3)",
+        "Cîroc & Belvedere",
+        "Hendrick's",
+        "Jacob's Creek wine",
+        "House-brewed beers"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "mbb-diamond",
+      "name": "Diamond",
+      "pricePerHead": 4800,
+      "taxesIncluded": true,
+      "drinkTier": "premium",
+      "minPax": null,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 5,
+        "startersNonVeg": 5,
+        "mainsVeg": 4,
+        "mainsNonVeg": 4,
+        "desserts": 1
+      },
+      "drinks": [
+        "Gold Label / Chivas 15 / Aberlour 12 / Monkey Shoulder / Gentleman Jack / Talisker 10 (any 4)",
+        "Beluga & Belvedere",
+        "Tanqueray No.10 / Monkey 47",
+        "Jacob's Creek wine",
+        "House-brewed beers"
+      ],
+      "inclusions": []
+    }
+  ]
+}

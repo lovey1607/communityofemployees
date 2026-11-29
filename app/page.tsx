@@ -22,6 +22,17 @@ import { IntentHero } from '@/components/landing/IntentHero';
 import { BeerQuip } from '@/components/landing/BeerQuip';
 import './landing.css';
 
+// Venue names stay off public pages until each venue agrees to be named;
+// the strips show what kind of place it is and where.
+function maskedLabel(v: { category: string; amenities?: string[]; corporateSuitability?: string }): string {
+  if (v.category === 'sports') return 'Sports venue';
+  const a = (v.amenities ?? []).join(' ').toLowerCase();
+  if (/brew|tap|beer/.test(a)) return 'Brewpub';
+  if (/rooftop/.test(a)) return 'Rooftop venue';
+  if (/banquet|hall/.test(a)) return 'Banquet space';
+  return 'Party & dining venue';
+}
+
 // ─── Content ────────────────────────────────────────────────
 
 type Mood = 'none' | 'a' | 'b';
@@ -251,6 +262,12 @@ export default function HomePage() {
     [currentUser, router, openAuthModal]
   );
 
+  const goPlan = useCallback(() => {
+    if (currentUser && currentUser.role !== 'corporate') { router.push(currentUser.role === 'vendor' ? '/vendor/dashboard' : '/admin/polls'); return; }
+    if (currentUser) router.push('/plan/new');
+    else openAuthModal();
+  }, [currentUser, router, openAuthModal]);
+
   const goPost = useCallback(() => {
     if (currentUser?.role === 'corporate') router.push('/corporate/dashboard');
     else if (currentUser?.role === 'vendor') router.push('/vendor/dashboard');
@@ -407,7 +424,7 @@ export default function HomePage() {
     []
   );
   const marquee = useMemo(() => {
-    const items = sportsVenues.map((v) => ({ name: v.name, detail: `${v.locality} · ${v.city}` }));
+    const items = sportsVenues.map((v) => ({ name: maskedLabel(v), detail: `${v.locality} · ${v.city}` }));
     return [...items, ...items];
   }, [sportsVenues]);
 
@@ -418,7 +435,7 @@ export default function HomePage() {
     []
   );
   const partyMarquee = useMemo(() => {
-    const items = partyVenues.map((v) => ({ name: v.name, detail: `${v.locality} · ${v.city}` }));
+    const items = partyVenues.map((v) => ({ name: maskedLabel(v), detail: `${v.locality} · ${v.city}` }));
     return [...items, ...items];
   }, [partyVenues]);
 
@@ -470,7 +487,7 @@ export default function HomePage() {
         <div className="wrap">
           <div className="hero-top">
             <div className="pill rv live-pill">
-              <span className="live-dot" aria-hidden="true" /> Live in Delhi &amp; Delhi NCR
+              <span className="live-dot" aria-hidden="true" /> Live in Gurgaon
               <span className="pill-sub">· Cyber City to Sohna Road</span>
             </div>
             <h1 className="rv rv-d1 intent-h1">
@@ -480,8 +497,12 @@ export default function HomePage() {
               <IntentHero onStart={startFromIntent} />
             </h1>
             <p className="lead rv rv-d2 intent-lead">
-              Verified venues across Delhi NCR come back to you. You pick. Done.
+              Shortlist → your team votes → final price for your top 2. Bas ho gaya.
             </p>
+            <div className="rv rv-d2" style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center', margin: '18px 0 6px' }}>
+              <button type="button" className="btn btn-saffron" onClick={goPlan}>Plan a team party <span className="arr">→</span></button>
+              <button type="button" className="btn" style={{ background: '#fff', border: '1.5px solid var(--line)' }} onClick={goPost}>Post a requirement</button>
+            </div>
             <BeerQuip />
           </div>
 
@@ -960,14 +981,14 @@ export default function HomePage() {
               </div>
               <div className="total">{inr(total)}</div>
               <div className="range">
-                Typical bids land between {lakh(total * 0.92)} and {lakh(total * 1.05)}
+                Gurgaon ballpark: {lakh(total * 0.92)} to {lakh(total * 1.05)}
                 {total >= 100000 ? ` (${inr(total * 0.92)} – ${inr(total * 1.05)})` : ''}
               </div>
               <div className="rows">
                 <div className="row"><span>Your budget × headcount</span><b>{inr(base)}</b></div>
                 <div className="row"><span>Add-ons</span><b>{inr(extrasTotal)}</b></div>
                 <div className="row good">
-                  <span>Live bidding usually shaves</span>
+                  <span>Gurgaon ballpark saving with group pricing</span>
                   <b>{inr(total * 0.05)} – {inr(total * 0.15)}</b>
                 </div>
               </div>
@@ -1065,7 +1086,7 @@ export default function HomePage() {
             <h2 className="rv rv-d1">Run a turf, club or restaurant in NCR? Corporate groups are posting.</h2>
             <ul className="vlist rv rv-d2">
               <li>See real requirements with headcount, budget and date — bid only on what suits you.</li>
-              <li>No listing fee, no lead-selling. You quote directly; no broker in between.</li>
+              <li>Free to join while we launch in Gurgaon. You quote directly to teams who have already voted.</li>
               <li>Get verified once (GSTIN + review) and bid on every post in your hub.</li>
             </ul>
             <div style={{ marginTop: '1.5rem' }} className="rv rv-d3">
@@ -1126,7 +1147,7 @@ export default function HomePage() {
             <ul className="vlist rv rv-d2">
               <li>Admin, HR and workplace teams post once; verified vendors across NCR bid against each other.</li>
               <li>Set the budget per head and the headcount — the total is computed, not negotiated upward.</li>
-              <li>No listing fee and no commission on your side. You are the buyer, not the product.</li>
+              <li>Free for teams. Your colleagues vote anonymously; you get the final price for your top 2.</li>
             </ul>
             <div style={{ marginTop: '1.5rem' }} className="rv rv-d3">
               <button type="button" className="btn btn-primary" onClick={goPost}>

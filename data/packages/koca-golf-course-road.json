@@ -1,0 +1,231 @@
+{
+  "venue": {
+    "id": "koca-golf-course-road",
+    "displayName": "KOCA",
+    "maskedLabel": "Pan-Asian & Indian fusion dining · Golf Course Road",
+    "nameVisibility": "masked",
+    "area": "Golf Course Road (Sector 42)",
+    "lat": 28.452,
+    "lng": 77.099,
+    "capacityMin": 25,
+    "capacityMax": null,
+    "vibeTags": [
+      "upscale",
+      "cocktails",
+      "fusion"
+    ],
+    "cuisine": [
+      "Pan-Asian",
+      "Indian"
+    ],
+    "photos": [],
+    "avTech": {
+      "mic": null,
+      "projector": null,
+      "speakers": null,
+      "powerForDJ": null
+    },
+    "rules": [
+      "Minimum 25 guests",
+      "50:50 male-female ratio",
+      "No stags, no guests under 21",
+      "Dress code: smart casual / formal",
+      "No outside decoration",
+      "50% advance"
+    ],
+    "identifyingTerms": [
+      "KOCA"
+    ]
+  },
+  "source": "KOCA_-_UPDATED_PARTY_PACKAGES.pdf",
+  "validTill": "2026-12-31",
+  "reviewed": false,
+  "reviewNotes": [
+    "Prices are + taxes.",
+    "Has a 50:50 ratio rule and no-stag policy.",
+    "Capacity not stated."
+  ],
+  "menu": {
+    "startersVeg": [
+      "Tempura Fries",
+      "Mozzarella Bites",
+      "Wild Mushroom Crostini",
+      "Smoky Paneer Tikka",
+      "Grill Tofu Teriyaki",
+      "Crispy Corn Tempura",
+      "Sesame Thai Tofu Nest",
+      "Mexican Street Corn",
+      "Fiery Veg Soba Maki",
+      "Rajma Avocado Galawati"
+    ],
+    "startersNonVeg": [
+      "Korean Chicken Wings",
+      "Wasabi Prawns",
+      "Chipotle Chicken Tikka",
+      "Chicken Yakitori",
+      "Charmoula Fish Skewer",
+      "Chicken Satay",
+      "Chilli Garlic Prawn",
+      "Spicy Salmon Ura Maki",
+      "Avocado Chicken Crostini",
+      "Shichimi Yuzu Chicken Karaage"
+    ],
+    "mainsVeg": [
+      "Dal Dhungaree",
+      "Green Thai Curry",
+      "Assorted Veg in Black Bean Sauce",
+      "Mapo Tofu",
+      "Crispy Eggplant Teriyaki",
+      "Exotic Veg in Hong Kong Schezuan Curry"
+    ],
+    "mainsNonVeg": [
+      "Chicken Tikka Masala",
+      "Chicken Green Thai Curry",
+      "Prawn in Black Garlic Sauce",
+      "Sole Fish in Singapore Curry",
+      "Chicken in Hong Kong Schezuan Sauce",
+      "Prawn in Butter Garlic Sauce"
+    ],
+    "sides": [
+      "Steamed rice",
+      "Fried rice",
+      "Butter naan",
+      "Lachha paratha",
+      "2 salads / hummus"
+    ],
+    "desserts": [
+      "Saffron Tres Leches",
+      "Rasmalai Tres Leches",
+      "Banoffee Pie",
+      "Classic Tiramisu",
+      "Basque Cheesecake",
+      "Japanese Cheesecake"
+    ]
+  },
+  "packages": [
+    {
+      "id": "koca-food",
+      "name": "Food & mocktails",
+      "pricePerHead": 3500,
+      "taxesIncluded": false,
+      "drinkTier": "mocktail",
+      "minPax": 25,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 3,
+        "startersNonVeg": 3,
+        "mainsVeg": 2,
+        "mainsNonVeg": 2,
+        "desserts": 2
+      },
+      "drinks": [
+        "Mocktails & soft beverages"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "koca-regular",
+      "name": "Regular",
+      "pricePerHead": 4800,
+      "taxesIncluded": false,
+      "drinkTier": "imfl",
+      "minPax": 25,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 3,
+        "startersNonVeg": 3,
+        "mainsVeg": 2,
+        "mainsNonVeg": 2,
+        "desserts": 2
+      },
+      "drinks": [
+        "Dewar's 12 / Woodburn",
+        "Jim Beam / Jameson",
+        "Absolut / Russian Standard",
+        "Bombay Sapphire / Zoya",
+        "Imported wine",
+        "Budweiser / Kronenbourg / Carlsberg",
+        "Cocktails & mocktails"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "koca-silver",
+      "name": "Silver",
+      "pricePerHead": 5500,
+      "taxesIncluded": false,
+      "drinkTier": "premium",
+      "minPax": 25,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 3,
+        "startersNonVeg": 3,
+        "mainsVeg": 2,
+        "mainsNonVeg": 2,
+        "desserts": 2
+      },
+      "drinks": [
+        "Chivas 12 / JW Black",
+        "Glenfiddich 12 / Aberfeldy",
+        "Ketel One / Absolut",
+        "Tanqueray / Bombay Sapphire",
+        "Imported wine",
+        "Hoegaarden / Corona",
+        "Cocktails & mocktails"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "koca-gold",
+      "name": "Gold",
+      "pricePerHead": 7500,
+      "taxesIncluded": false,
+      "drinkTier": "premium",
+      "minPax": 25,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 3,
+        "startersNonVeg": 3,
+        "mainsVeg": 2,
+        "mainsNonVeg": 2,
+        "desserts": 2
+      },
+      "drinks": [
+        "Chivas 15 / JW Gold",
+        "Glenfiddich 15 / Glenlivet 15",
+        "Grey Goose / Belvedere",
+        "Hendrick's / Roku",
+        "1800 Tequila",
+        "Imported wine",
+        "Cocktails & mocktails"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "koca-platinum",
+      "name": "Platinum",
+      "pricePerHead": 9500,
+      "taxesIncluded": false,
+      "drinkTier": "premium",
+      "minPax": 25,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 3,
+        "startersNonVeg": 3,
+        "mainsVeg": 2,
+        "mainsNonVeg": 2,
+        "desserts": 2
+      },
+      "drinks": [
+        "Chivas 18 / Dewar's 18",
+        "Glenfiddich 18 / Glenlivet 18",
+        "Belvedere / Cîroc / Haku",
+        "Hendrick's / Roku",
+        "Don Julio Blanco",
+        "Imported wine",
+        "Cocktails & mocktails"
+      ],
+      "inclusions": []
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "venue": {
+    "id": "fc-modern-indian-bistro",
+    "displayName": "FC — Modern Indian Bistro",
+    "maskedLabel": "Modern Indian bistro · Gurgaon",
+    "nameVisibility": "masked",
+    "area": "Gurgaon",
+    "lat": null,
+    "lng": null,
+    "capacityMin": null,
+    "capacityMax": null,
+    "vibeTags": [
+      "modern Indian",
+      "tapas",
+      "corporate"
+    ],
+    "cuisine": [
+      "Modern Indian"
+    ],
+    "photos": [],
+    "avTech": {
+      "mic": null,
+      "projector": null,
+      "speakers": null,
+      "powerForDJ": null
+    },
+    "rules": [],
+    "identifyingTerms": []
+  },
+  "source": "FC-Corporate_PREMIUM_PACKAGE_.pdf",
+  "validTill": "2026-12-31",
+  "reviewed": false,
+  "reviewNotes": [
+    "Read by OCR — venue full name and area not clear; confirm.",
+    "Price is \"4000++\" (taxes and service extra).",
+    "Only one package in the PDF."
+  ],
+  "menu": {
+    "startersVeg": [
+      "Achari Paneer Tikka",
+      "Zaitooni Paneer Tikka",
+      "Tandoori Soy Chops",
+      "Tangra Chilli Paneer",
+      "Crispy Corn Toss",
+      "Mix Veg Salt & Pepper",
+      "Yogurt Kaboom",
+      "Veg Seekh Kabab",
+      "Pizza"
+    ],
+    "startersNonVeg": [
+      "Chicken Shafly",
+      "Chicken Gilafi Seekh",
+      "Tandoori Chicken Karaage",
+      "Gun Powder Fish Fry",
+      "Andhra Chilli Chicken",
+      "Lucknowi Mutton Galouti Toast",
+      "Bhatti Da Murg",
+      "Mutton Seekh Kabab",
+      "Pizza"
+    ],
+    "mainsVeg": [
+      "Paneer Tikka Masala",
+      "Wok Tossed Vegetables",
+      "Corn Palak Jodhpuri",
+      "Dal Makhani",
+      "Veg Biryani"
+    ],
+    "mainsNonVeg": [
+      "Chicken Tikka Masala",
+      "Mutton Curry Home Style",
+      "Butter Chicken",
+      "Chicken Curry Home Style",
+      "Chicken Biryani"
+    ],
+    "sides": [
+      "Steamed rice",
+      "Assorted breads"
+    ],
+    "desserts": [
+      "Chocolate Brownie with Ice Cream",
+      "Shahi Tukda with Rabri"
+    ]
+  },
+  "packages": [
+    {
+      "id": "fc-premium",
+      "name": "Corporate premium",
+      "pricePerHead": 4000,
+      "taxesIncluded": false,
+      "drinkTier": "premium",
+      "minPax": null,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 4,
+        "startersNonVeg": 4,
+        "mainsVeg": 2,
+        "mainsNonVeg": 2,
+        "desserts": 2
+      },
+      "drinks": [
+        "JW Black / Blonde",
+        "Absolut",
+        "Bacardi White",
+        "Tanqueray",
+        "Red / white wine",
+        "Corona / Hoegaarden",
+        "Classic cocktails & mocktails",
+        "Aerated drinks & juices"
+      ],
+      "inclusions": []
+    }
+  ]
+}

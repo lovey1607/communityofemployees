@@ -1,0 +1,247 @@
+{
+  "venue": {
+    "id": "bira91-taproom-cyberhub",
+    "displayName": "Bira 91 Taproom",
+    "maskedLabel": "Craft-beer taproom · DLF CyberHub",
+    "nameVisibility": "masked",
+    "area": "DLF CyberHub",
+    "lat": 28.495,
+    "lng": 77.089,
+    "capacityMin": 15,
+    "capacityMax": null,
+    "vibeTags": [
+      "craft beer",
+      "casual",
+      "16 beers on tap"
+    ],
+    "cuisine": [
+      "North Indian",
+      "Asian",
+      "Continental"
+    ],
+    "photos": [],
+    "avTech": {
+      "mic": null,
+      "projector": null,
+      "speakers": null,
+      "powerForDJ": null
+    },
+    "rules": [
+      "Shots not included",
+      "50% advance to confirm",
+      "Leftover food not packed"
+    ],
+    "identifyingTerms": [
+      "Bira 91",
+      "Bira"
+    ]
+  },
+  "source": "BTR_Cyberhub_-_Party_Packages_11-Feb-2026.pdf",
+  "validTill": "2026-12-31",
+  "reviewed": false,
+  "reviewNotes": [
+    "Prices printed as inclusive of all taxes.",
+    "Capacity not in the PDF — ask the venue.",
+    "validTill assumed (menu dated Jan 2026)."
+  ],
+  "menu": {
+    "startersVeg": [
+      "Mathania Paneer Tikka",
+      "Thai Garden Rolls",
+      "Tangra Chilli Paneer",
+      "Falafel Hummus",
+      "Pita Hummus",
+      "Onion Rings",
+      "Everybody Loves Potatoes",
+      "Classic Margherita",
+      "Crispy Corn",
+      "Honey Chilli Potato"
+    ],
+    "startersNonVeg": [
+      "Chicken Shishtaouk",
+      "Angara Chicken Tikka",
+      "Fish Fingers",
+      "Kohliwada Fish",
+      "Tangra Chilli Chicken",
+      "Peri Peri Chicken Popcorn",
+      "Curry Patta Fish Tikka",
+      "Fiery Cilantro Chicken",
+      "City Market Tandoori Chicken",
+      "Chick n' Kick"
+    ],
+    "mainsVeg": [
+      "Dal Makhni",
+      "Dhaba Dal Tadka",
+      "Paneer Makhni",
+      "Kadhai Paneer",
+      "Thai Veg Curry",
+      "Pasta (penne or spaghetti)"
+    ],
+    "mainsNonVeg": [
+      "Butter Chicken Makhni",
+      "Chicken Ghee Roast",
+      "Kadhai Chicken",
+      "Grilled Fish Romesco",
+      "Thai Chicken Curry",
+      "Chicken Pasta"
+    ],
+    "sides": [
+      "Assorted Indian breads",
+      "Steamed / jeera / fried rice",
+      "Hakka noodles",
+      "Salad",
+      "Raita"
+    ],
+    "desserts": [
+      "Walnut Brownie with Ice Cream"
+    ]
+  },
+  "packages": [
+    {
+      "id": "btr-f",
+      "name": "Food only",
+      "pricePerHead": 1999,
+      "taxesIncluded": true,
+      "drinkTier": "mocktail",
+      "minPax": 15,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 3,
+        "startersNonVeg": 3,
+        "mainsVeg": 2,
+        "mainsNonVeg": 2,
+        "desserts": 1
+      },
+      "drinks": [
+        "Mocktails",
+        "Juices",
+        "Aerated drinks"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "btr-e",
+      "name": "Draught beer + food",
+      "pricePerHead": 2499,
+      "taxesIncluded": true,
+      "drinkTier": "beer",
+      "minPax": 15,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 3,
+        "startersNonVeg": 3,
+        "mainsVeg": 2,
+        "mainsNonVeg": 2,
+        "desserts": 1
+      },
+      "drinks": [
+        "Bira 91 draught beers",
+        "Mocktails",
+        "Juices",
+        "Aerated drinks"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "btr-d",
+      "name": "IMFL + food",
+      "pricePerHead": 2999,
+      "taxesIncluded": true,
+      "drinkTier": "imfl",
+      "minPax": 15,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 3,
+        "startersNonVeg": 3,
+        "mainsVeg": 2,
+        "mainsNonVeg": 2,
+        "desserts": 1
+      },
+      "drinks": [
+        "Draught beer",
+        "JW Red Label / Jim Beam / Teacher's",
+        "Smirnoff",
+        "Bacardi / Old Monk",
+        "Greater Than gin",
+        "Domestic wine",
+        "Cocktails from these"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "btr-c",
+      "name": "Imported liquor + food",
+      "pricePerHead": 3499,
+      "taxesIncluded": true,
+      "drinkTier": "premium",
+      "minPax": 15,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 3,
+        "startersNonVeg": 3,
+        "mainsVeg": 2,
+        "mainsNonVeg": 2,
+        "desserts": 1
+      },
+      "drinks": [
+        "Draught beer",
+        "JW Blonde / Jameson / Ballantine's 12",
+        "Ketel One / Absolut",
+        "Gordon's / Greater Than",
+        "Imported wine",
+        "Cocktails"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "btr-b",
+      "name": "Premium imported + food",
+      "pricePerHead": 3999,
+      "taxesIncluded": true,
+      "drinkTier": "premium",
+      "minPax": 15,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 3,
+        "startersNonVeg": 3,
+        "mainsVeg": 2,
+        "mainsNonVeg": 2,
+        "desserts": 1
+      },
+      "drinks": [
+        "Draught beer",
+        "Chivas 12 / JW Black / Jack Daniel's",
+        "Grey Goose",
+        "Bombay Sapphire / Tanqueray",
+        "Imported wine",
+        "Cocktails"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "btr-a",
+      "name": "Single malt + food",
+      "pricePerHead": 4999,
+      "taxesIncluded": true,
+      "drinkTier": "premium",
+      "minPax": 15,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 3,
+        "startersNonVeg": 3,
+        "mainsVeg": 2,
+        "mainsNonVeg": 2,
+        "desserts": 1
+      },
+      "drinks": [
+        "Draught beer",
+        "Bowmore 12 / Glenfiddich 12 / Glenlivet 12",
+        "Cîroc / Grey Goose",
+        "Hendrick's / Roku",
+        "Imported wine",
+        "Cocktails"
+      ],
+      "inclusions": []
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "venue": {
+    "id": "soi-7",
+    "displayName": "SOI 7",
+    "maskedLabel": "Pan-Asian brewpub · Gurgaon",
+    "nameVisibility": "masked",
+    "area": "Gurgaon",
+    "lat": null,
+    "lng": null,
+    "capacityMin": 15,
+    "capacityMax": null,
+    "vibeTags": [
+      "brewpub",
+      "pan-Asian",
+      "casual"
+    ],
+    "cuisine": [
+      "Pan-Asian",
+      "Indian",
+      "Italian"
+    ],
+    "photos": [],
+    "avTech": {
+      "mic": null,
+      "projector": null,
+      "speakers": null,
+      "powerForDJ": null
+    },
+    "rules": [],
+    "identifyingTerms": [
+      "SOI 7",
+      "SOI-7",
+      "Soi 7"
+    ]
+  },
+  "source": "SOi-7 party p Menu.pdf",
+  "validTill": "2026-12-31",
+  "reviewed": false,
+  "reviewNotes": [
+    "Read by OCR — check prices.",
+    "Area not in the extracted text — confirm locality.",
+    "Dish list pages not extracted (only course counts).",
+    "Prices marked \"A.I\" (all inclusive)."
+  ],
+  "menu": {
+    "startersVeg": [],
+    "startersNonVeg": [],
+    "mainsVeg": [],
+    "mainsNonVeg": [],
+    "sides": [
+      "1 dal",
+      "Assorted breads",
+      "Steamed rice"
+    ],
+    "desserts": []
+  },
+  "packages": [
+    {
+      "id": "soi7-bronze",
+      "name": "Bronze (brewed beer)",
+      "pricePerHead": 2200,
+      "taxesIncluded": true,
+      "drinkTier": "beer",
+      "minPax": 15,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 3,
+        "startersNonVeg": 3,
+        "mainsVeg": 1,
+        "mainsNonVeg": 1,
+        "desserts": 0
+      },
+      "drinks": [
+        "House-brewed beers (4 styles)",
+        "Juices",
+        "Aerated drinks",
+        "House mocktails"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "soi7-silver",
+      "name": "Silver (IMFL)",
+      "pricePerHead": 2500,
+      "taxesIncluded": true,
+      "drinkTier": "imfl",
+      "minPax": 15,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 3,
+        "startersNonVeg": 3,
+        "mainsVeg": 1,
+        "mainsNonVeg": 1,
+        "desserts": 0
+      },
+      "drinks": [
+        "House-brewed beers",
+        "Teacher's",
+        "Smirnoff",
+        "Bacardi / Old Monk",
+        "Cocktails",
+        "Mocktails",
+        "Juices",
+        "Aerated drinks"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "soi7-gold",
+      "name": "Gold (imported)",
+      "pricePerHead": 2800,
+      "taxesIncluded": true,
+      "drinkTier": "premium",
+      "minPax": 15,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 3,
+        "startersNonVeg": 3,
+        "mainsVeg": 1,
+        "mainsNonVeg": 1,
+        "desserts": 0
+      },
+      "drinks": [
+        "House-brewed beers",
+        "Ballantine's / Jameson / JW Red",
+        "Absolut",
+        "Beefeater",
+        "Jacob's Creek wine",
+        "Cocktails",
+        "Mocktails",
+        "Juices",
+        "Aerated drinks"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "soi7-diamond",
+      "name": "Diamond",
+      "pricePerHead": 3200,
+      "taxesIncluded": true,
+      "drinkTier": "premium",
+      "minPax": 15,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 4,
+        "startersNonVeg": 4,
+        "mainsVeg": 2,
+        "mainsNonVeg": 2,
+        "desserts": 0
+      },
+      "drinks": [
+        "House-brewed beers",
+        "Chivas 12 / JW Black",
+        "Absolut",
+        "Bombay Sapphire",
+        "Jacob's Creek wine",
+        "Cocktails",
+        "Mocktails",
+        "Juices",
+        "Aerated drinks"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "soi7-platinum",
+      "name": "Platinum",
+      "pricePerHead": 4000,
+      "taxesIncluded": true,
+      "drinkTier": "premium",
+      "minPax": 15,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 4,
+        "startersNonVeg": 4,
+        "mainsVeg": 2,
+        "mainsNonVeg": 2,
+        "desserts": 0
+      },
+      "drinks": [
+        "House-brewed beers",
+        "Glenlivet 12 / Glenfiddich 12",
+        "JD / Chivas 12 / JW Black",
+        "Grey Goose",
+        "Camino tequila",
+        "Bombay Sapphire",
+        "Wine",
+        "Cocktails"
+      ],
+      "inclusions": [
+        "Veg & chicken sushi"
+      ]
+    },
+    {
+      "id": "soi7-titanium",
+      "name": "Titanium",
+      "pricePerHead": 5000,
+      "taxesIncluded": true,
+      "drinkTier": "premium",
+      "minPax": 15,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 5,
+        "startersNonVeg": 5,
+        "mainsVeg": 2,
+        "mainsNonVeg": 2,
+        "desserts": 0
+      },
+      "drinks": [
+        "House-brewed beers",
+        "Glenlivet 15 / Glenfiddich 15",
+        "JD / Chivas 12 / JW Black / Monkey Shoulder",
+        "Grey Goose",
+        "Hendrick's / Bombay Sapphire",
+        "Cocktails"
+      ],
+      "inclusions": [
+        "Veg & chicken sushi"
+      ]
+    }
+  ]
+}

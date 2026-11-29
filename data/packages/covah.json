@@ -1,0 +1,220 @@
+{
+  "venue": {
+    "id": "covah",
+    "displayName": "Covah",
+    "maskedLabel": "Pan-Asian club lounge · Gurgaon",
+    "nameVisibility": "masked",
+    "area": "Gurgaon",
+    "lat": null,
+    "lng": null,
+    "capacityMin": null,
+    "capacityMax": null,
+    "vibeTags": [
+      "club",
+      "late night",
+      "smart casual"
+    ],
+    "cuisine": [
+      "Pan-Asian",
+      "Indian",
+      "Pizza"
+    ],
+    "photos": [],
+    "avTech": {
+      "mic": null,
+      "projector": null,
+      "speakers": true,
+      "powerForDJ": null
+    },
+    "noiseCutoff": "Alcohol till 2:00 AM, vacate by 2:00 AM",
+    "rules": [
+      "50:50 male-female ratio required",
+      "No guests under 18 at dinner",
+      "Dress code: smart casual",
+      "No music requests",
+      "50% advance, non-refundable"
+    ],
+    "identifyingTerms": [
+      "Covah"
+    ]
+  },
+  "source": "COVAH_PARTY_PACKAGES_NEW-26.pdf",
+  "validTill": "2026-12-31",
+  "reviewed": false,
+  "reviewNotes": [
+    "Area not in the PDF — confirm locality and set lat/lng.",
+    "Prices are + taxes.",
+    "Minimum group size not stated.",
+    "Has a 50:50 male-female ratio rule — may not suit office parties."
+  ],
+  "menu": {
+    "startersVeg": [
+      "Crispy Vegetable Roll",
+      "Black Pepper Paneer Tikka",
+      "Chilli Paneer",
+      "Covah Special Cheese",
+      "Wasabi Pea Roll Sushi",
+      "Tofu Crunch Sushi",
+      "Mock Meat Gyoza",
+      "Cream Cheese Dim Sum",
+      "Crispy Salted Corn",
+      "Hummus Falafel with Pita",
+      "Farm House Pizza"
+    ],
+    "startersNonVeg": [
+      "Black Pepper Chicken Tikka",
+      "Red Chilli Chicken Tikka",
+      "Chilli Chicken",
+      "Chicken Yakitori",
+      "Crispy Chicken Karaage",
+      "Chicken Shish Touk",
+      "Chicken Gyoza",
+      "Truffle Chicken Sushi",
+      "Pepperoni Pizza",
+      "Chicken Satay",
+      "Chicken Adana Kebab"
+    ],
+    "mainsVeg": [
+      "Paneer Tikka Masala",
+      "Paneer Kurchan",
+      "Dal Makhani",
+      "Arrabiata Pasta",
+      "Hakka Noodles",
+      "Veg Thai Red Curry",
+      "Vegetable Fried Rice"
+    ],
+    "mainsNonVeg": [
+      "Butter Chicken",
+      "Chicken Tikka Masala",
+      "Chicken Xacuti Curry",
+      "Slow Cooked Lamb Curry",
+      "Kung Pao Chicken",
+      "Chicken Thai Green Curry"
+    ],
+    "sides": [
+      "Assorted Indian breads",
+      "Steamed / jeera rice"
+    ],
+    "desserts": [
+      "Chocolate Brownie with Vanilla Ice Cream",
+      "Tiramisu"
+    ]
+  },
+  "packages": [
+    {
+      "id": "covah-imfl",
+      "name": "IMFL",
+      "pricePerHead": 4000,
+      "taxesIncluded": false,
+      "drinkTier": "imfl",
+      "minPax": null,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 3,
+        "startersNonVeg": 3,
+        "mainsVeg": 2,
+        "mainsNonVeg": 2,
+        "desserts": 1
+      },
+      "drinks": [
+        "Ballantine's Finest",
+        "Jim Beam White",
+        "Absolut",
+        "Bacardi White",
+        "Budweiser / Kingfisher",
+        "Indian wine",
+        "Cocktails",
+        "Mocktails",
+        "Juices",
+        "Aerated drinks"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "covah-silver",
+      "name": "Silver",
+      "pricePerHead": 4500,
+      "taxesIncluded": false,
+      "drinkTier": "premium",
+      "minPax": null,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 3,
+        "startersNonVeg": 3,
+        "mainsVeg": 2,
+        "mainsNonVeg": 2,
+        "desserts": 2
+      },
+      "drinks": [
+        "JW Black / Chivas 12 / Jack Daniel's",
+        "Jameson / Jim Beam",
+        "Beefeater / Bombay Sapphire",
+        "Absolut",
+        "Beer",
+        "Wine",
+        "Cocktails",
+        "Mocktails",
+        "Juices",
+        "Aerated drinks"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "covah-gold",
+      "name": "Gold",
+      "pricePerHead": 5500,
+      "taxesIncluded": false,
+      "drinkTier": "premium",
+      "minPax": null,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 4,
+        "startersNonVeg": 4,
+        "mainsVeg": 3,
+        "mainsNonVeg": 3,
+        "desserts": 2
+      },
+      "drinks": [
+        "JW Black / Chivas 12",
+        "Glenfiddich 12 / Glenlivet 12",
+        "Hendrick's / Tanqueray No.10",
+        "Belvedere / Grey Goose",
+        "Hoegaarden / Corona",
+        "Wine",
+        "Cocktails",
+        "Mocktails",
+        "Juices",
+        "Aerated drinks"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "covah-platinum",
+      "name": "Platinum",
+      "pricePerHead": 7500,
+      "taxesIncluded": false,
+      "drinkTier": "premium",
+      "minPax": null,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 5,
+        "startersNonVeg": 5,
+        "mainsVeg": 4,
+        "mainsNonVeg": 4,
+        "desserts": 2
+      },
+      "drinks": [
+        "Gold Label / Chivas 15 / Monkey Shoulder",
+        "Glenfiddich 15 / Glenlivet 15",
+        "Hendrick's / Roku",
+        "Belvedere / Grey Goose",
+        "Imported wine",
+        "Cocktails",
+        "Mocktails",
+        "Juices",
+        "Aerated drinks"
+      ],
+      "inclusions": []
+    }
+  ]
+}

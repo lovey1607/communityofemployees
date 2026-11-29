@@ -54,8 +54,21 @@ const handler = route(async (request) => {
     WHERE created_at < NOW() - (${AUDIT_RETENTION_MONTHS} || ' months')::interval
   `);
 
+  // Team votes: one-time codes go after a day; responses are deleted 90 days
+  // after the vote closed, as promised on the vote page.
+  const otps = await db.execute(sql`
+    DELETE FROM email_otps WHERE consumed_at IS NOT NULL OR expires_at < NOW() - INTERVAL '1 day'
+  `);
+  const votes = await db.execute(sql`
+    DELETE FROM poll_responses WHERE poll_id IN (
+      SELECT id FROM polls WHERE COALESCE(closed_at, closes_at) < NOW() - INTERVAL '90 days'
+    )
+  `);
+
   const result = {
     sessionsPurged,
+    voteOtpsPurged: otps.rowCount ?? 0,
+    voteResponsesPurged: votes.rowCount ?? 0,
     tokensPurged: tokens.rowCount ?? 0,
     auditRowsPurged: audits.rowCount ?? 0,
     auditRetentionMonths: AUDIT_RETENTION_MONTHS,

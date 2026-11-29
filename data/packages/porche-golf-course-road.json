@@ -1,0 +1,224 @@
+{
+  "venue": {
+    "id": "porche-golf-course-road",
+    "displayName": "Porche",
+    "maskedLabel": "German microbrewery & rooftop · Golf Course Road (Sector 42)",
+    "nameVisibility": "masked",
+    "area": "Golf Course Road (Sector 42)",
+    "lat": 28.4535,
+    "lng": 77.0985,
+    "capacityMin": 20,
+    "capacityMax": null,
+    "vibeTags": [
+      "microbrewery",
+      "rooftop",
+      "multi-cuisine"
+    ],
+    "cuisine": [
+      "North Indian",
+      "Asian",
+      "Continental"
+    ],
+    "photos": [],
+    "avTech": {
+      "mic": null,
+      "projector": null,
+      "speakers": null,
+      "powerForDJ": null
+    },
+    "noiseCutoff": null,
+    "rules": [
+      "Minimum 20 guests",
+      "25% advance",
+      "Prior guest list needed",
+      "No music requests",
+      "Refund: 100% if cancelled a week before, 50% at 48 hours, none within 24 hours"
+    ],
+    "identifyingTerms": [
+      "Porche"
+    ]
+  },
+  "source": "PORCHE_BROCHURE_6_1.pdf",
+  "validTill": "2026-12-31",
+  "reviewed": false,
+  "reviewNotes": [
+    "Prices exclude taxes and service charge.",
+    "Gold = Silver + ₹1,000 and Platinum = Premium + ₹1,000 per the brochure."
+  ],
+  "menu": {
+    "startersVeg": [
+      "Delhi 6 ka Paneer Tikka",
+      "Tri Pepper Cottage Cheese",
+      "Herb & Pistachio Paneer Tikka",
+      "Bhati Soya Chaap",
+      "Crispy Corn Salt n Pepper",
+      "Avocado Puchka",
+      "Cantonese Veg Dim Sum",
+      "Baked Nacho Bowl",
+      "Chilli Mushroom & Tofu",
+      "Green Giant Pizza",
+      "Margarita Classico"
+    ],
+    "startersNonVeg": [
+      "Cheese Chicken Tikka",
+      "Classic Chicken Tikka",
+      "Peri-Peri Chicken Tikka",
+      "Tri Pepper Chilli Chicken",
+      "Chicken Tikka Pizza",
+      "Mutton Seekh Kebab",
+      "Achari Fish Tikka",
+      "Garlic Fish Oyster Chilli",
+      "Fish Fingers",
+      "Chicken Chilli Oil Dim Sum",
+      "Fish Orley"
+    ],
+    "mainsVeg": [
+      "Kadhai Paneer",
+      "Paneer Tikka Masala",
+      "Dal Makhani",
+      "Dal Dhaba",
+      "Malai Kofta",
+      "Subz Panchmel",
+      "Thai Chilli Basil Veg",
+      "Penne Arrabiata",
+      "Thai Green Curry Veg",
+      "Veg Stroganoff"
+    ],
+    "mainsNonVeg": [
+      "Porche Butter Chicken",
+      "Chef Style Chicken Curry",
+      "Dum ka Murgh",
+      "Chicken Tikka Masala",
+      "Laal Maas",
+      "Rara Mutton",
+      "Kung Pao Chicken",
+      "Thai Green Curry Chicken",
+      "Chicken Stroganoff",
+      "Grilled Fish Lemon Butter"
+    ],
+    "sides": [],
+    "desserts": [
+      "2 dessert choices"
+    ]
+  },
+  "packages": [
+    {
+      "id": "porche-food",
+      "name": "Food package",
+      "pricePerHead": 2199,
+      "taxesIncluded": false,
+      "drinkTier": "mocktail",
+      "minPax": 20,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 3,
+        "startersNonVeg": 3,
+        "mainsVeg": 3,
+        "mainsNonVeg": 3,
+        "desserts": 2
+      },
+      "drinks": [
+        "Mocktails"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "porche-silver",
+      "name": "Silver",
+      "pricePerHead": 3500,
+      "taxesIncluded": false,
+      "drinkTier": "imfl",
+      "minPax": 20,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 3,
+        "startersNonVeg": 3,
+        "mainsVeg": 3,
+        "mainsNonVeg": 3,
+        "desserts": 2
+      },
+      "drinks": [
+        "Jameson / Ballantine's / JW Red",
+        "Smoke Lab vodka",
+        "Bacardi White",
+        "Bombay Sapphire",
+        "House craft beer"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "porche-gold",
+      "name": "Gold",
+      "pricePerHead": 4500,
+      "taxesIncluded": false,
+      "drinkTier": "premium",
+      "minPax": 20,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 3,
+        "startersNonVeg": 3,
+        "mainsVeg": 3,
+        "mainsNonVeg": 3,
+        "desserts": 2
+      },
+      "drinks": [
+        "JW Black / Chivas 12 / JD No.7",
+        "Absolut",
+        "Tanqueray / Bombay Sapphire",
+        "Jacob's Creek wine",
+        "House craft beer"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "porche-premium",
+      "name": "Premium",
+      "pricePerHead": 5500,
+      "taxesIncluded": false,
+      "drinkTier": "premium",
+      "minPax": 20,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 3,
+        "startersNonVeg": 3,
+        "mainsVeg": 3,
+        "mainsNonVeg": 3,
+        "desserts": 2
+      },
+      "drinks": [
+        "Gold Label / Chivas 15",
+        "Glenlivet 12 / Glenfiddich 12 / Monkey Shoulder",
+        "Grey Goose / Belvedere",
+        "Hendrick's / Roku",
+        "Jacob's Creek wine",
+        "House craft beer"
+      ],
+      "inclusions": []
+    },
+    {
+      "id": "porche-platinum",
+      "name": "Platinum",
+      "pricePerHead": 6500,
+      "taxesIncluded": false,
+      "drinkTier": "premium",
+      "minPax": 20,
+      "durationHrs": 3,
+      "courses": {
+        "startersVeg": 3,
+        "startersNonVeg": 3,
+        "mainsVeg": 3,
+        "mainsNonVeg": 3,
+        "desserts": 2
+      },
+      "drinks": [
+        "Gold Label / Chivas 18",
+        "Glenlivet 15 / Glenfiddich 15",
+        "Grey Goose / Belvedere",
+        "Hendrick's / Roku",
+        "Brancott / JC wine",
+        "House craft beer"
+      ],
+      "inclusions": []
+    }
+  ]
+}

@@ -85,8 +85,10 @@ export function AdminNav() {
         </Link>
       </div>
 
-      {/* Center: Office Lights */}
+      {/* Center: sections */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <Link href="/admin/dashboard" style={{ fontSize: 14, fontWeight: 600, color: '#4A443D', textDecoration: 'none' }}>Dashboard</Link>
+        <Link href="/admin/polls" style={{ fontSize: 14, fontWeight: 600, color: '#B23A7A', textDecoration: 'none' }}>Party votes & leads</Link>
       </div>
 
       {/* Right: Admin Pill & Logout */}
