@@ -3,7 +3,7 @@
 // top bar, the 5-step progress bar, the organiser guard and option visuals.
 
 import Link from 'next/link';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { useStore } from '@/store/useStore';
 import type { PublicOption } from '@/lib/data/planner-types';
@@ -47,13 +47,20 @@ export function Steps({ id, at, live }: { id?: string; at: StepKey; live?: boole
 
 /** Organiser pages: signed-in company accounts only. Pending accounts can plan, not share. */
 export function useOrganiser() {
-  const { currentUser, hydrated, openAuthModal } = useStore();
+  const { currentUser, hydrated, openAuthModal, startGuest } = useStore();
   const router = useRouter();
+  const tried = useRef(false);
   useEffect(() => {
     if (!hydrated) return;
-    if (!currentUser) { openAuthModal(); return; }
+    if (!currentUser) {
+      // No signup wall: start a guest planning session on the first visit.
+      if (tried.current) return;
+      tried.current = true;
+      void startGuest().then((ok) => { if (!ok) openAuthModal(); });
+      return;
+    }
     if (currentUser.role === 'vendor') router.replace('/vendor/dashboard');
-  }, [hydrated, currentUser, openAuthModal, router]);
+  }, [hydrated, currentUser, openAuthModal, startGuest, router]);
   return { user: currentUser, ready: hydrated && !!currentUser && currentUser.role !== 'vendor' };
 }
 

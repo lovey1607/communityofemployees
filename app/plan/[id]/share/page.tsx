@@ -14,6 +14,7 @@ interface Payload {
   plan: { status: string; slug: string; title: string; brief: Brief; votingMode: string; closesAt: string | null; expectedHeadcount: number };
   results: { responses: number };
   voteUrl: string;
+  guest?: boolean;
 }
 
 export default function SharePage() {
@@ -58,6 +59,7 @@ export default function SharePage() {
           <p>{live ? `Drop it in the team group. ${d?.results.responses ?? 0} of ~${d?.plan.expectedHeadcount ?? 0} have voted so far.` : 'This vote is not live.'}</p>
         </section>
         {err && <p role="alert" className="pp-banner" style={{ background: 'var(--status-danger-soft)' }}>{err}</p>}
+        {d?.guest && <div className="pp-banner info"><span>🔖</span><div><b>Bookmark this page.</b> You planned without signing up, so this vote is saved in this browser. Results and COE&apos;s final prices will show up here.</div></div>}
         {d && (
           <div className="pp-share">
             <div style={{ display: 'grid', gap: 14 }}>

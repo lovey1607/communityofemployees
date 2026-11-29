@@ -53,12 +53,12 @@
    the wordmark loses its second line, rather than the whole bar wrapping. */
 @media (max-width:1180px){
   .nav-links{gap:1rem;font-size:.85rem}
-  .nav-links a:nth-child(4){display:none}
+  .nav-links a:nth-child(6){display:none}
   .logo{font-size:1.02rem}
   .logo small{display:none}
 }
 @media (max-width:1010px){
-  .nav-links a:nth-child(2){display:none}
+  .nav-links a:nth-child(3){display:none}
   .nav .btn{padding:.6rem .9rem;font-size:.85rem}
 }
 @media (max-width:480px){.nav .btn{padding:.55rem .8rem;font-size:.78rem}.logo small{display:none}.logo{font-size:.95rem;white-space:nowrap;min-width:0}.nav .logo span:last-child{font-size:.74rem;line-height:1.1;white-space:normal;max-width:100px}.nav .wrap{gap:.5rem}.nav .logo-badge{flex:none}.chip:nth-child(n+6){display:none}.branch-switch{display:flex;flex-wrap:wrap;border-radius:18px}.branch-switch button{flex:1;text-align:center}}
@@ -580,3 +580,8 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0;font-size:.88rem;color:
 @media (prefers-reduced-motion:reduce){.tv-card{animation:none}}
 .tv-cta{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-top:2rem}
 .tv-cta span{color:var(--ink-2);font-size:.9rem}
+
+/* Wordmark never wraps; the nav drops links first. */
+.nav .logo>span:last-child{white-space:nowrap}
+@media (max-width:1400px){.nav-links{gap:1.05rem;font-size:.88rem}.nav-links a:nth-child(5){display:none}}
+@media (max-width:480px){.nav .logo>span:last-child{white-space:normal}}

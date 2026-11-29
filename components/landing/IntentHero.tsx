@@ -128,10 +128,7 @@ export function IntentHero({ onStart }: { onStart: (text: string) => void }) {
 
   const submit = () => {
     const text = value.trim();
-    if (!text) {
-      takeOver();
-      return;
-    }
+    // Empty box still goes somewhere: straight into the planner.
     onStart(text);
   };
 
@@ -223,12 +220,12 @@ export function IntentHero({ onStart }: { onStart: (text: string) => void }) {
 
       <div className="intent-actions">
         <button type="button" className="btn btn-saffron intent-go" onClick={submit}>
-          {owned && value.trim() ? 'Continue' : 'Post what you need'} <span className="arr">→</span>
+          {owned && value.trim() ? 'Continue' : 'Find party venues'} <span className="arr">→</span>
         </button>
         <span className="intent-hint">
           {confidence >= 3
             ? 'Got it — two more taps and it’s live.'
-            : 'Takes about a minute. No signup to look around.'}
+            : 'Takes about a minute. No signup needed.'}
         </span>
       </div>
     </div>

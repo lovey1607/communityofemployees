@@ -3,6 +3,7 @@
 //     once COE has entered them, the final offers for the top 2.
 // PUT /api/plan/[id] — update the brief, shortlist or vote settings while the
 //     plan is still a draft.
+import { isGuestDomain } from '@/lib/guest';
 import { eq } from 'drizzle-orm';
 import { z } from 'zod';
 import { db } from '@/lib/db';
@@ -44,7 +45,8 @@ export const GET = route(async (_req: Request, ctx: Ctx) => {
     voteUrl: `${env.appUrl}/v/${poll.slug}`,
     whatsapp: whatsappNumber(),
     // Company-email voting sends codes by email, so it needs a mail server.
-    emailReady: Boolean(env.smtp.host) || !env.isProduction || process.env.PLANNER_DEV_OTP === '1',
+    emailReady: !isGuestDomain(caller.user.emailDomain) && (Boolean(env.smtp.host) || !env.isProduction || process.env.PLANNER_DEV_OTP === '1'),
+    guest: isGuestDomain(caller.user.emailDomain),
   });
 });
 

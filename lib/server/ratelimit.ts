@@ -20,6 +20,7 @@ export interface RateLimitRule {
 export const RATE_LIMITS = {
   login: { name: 'login', limit: 10, windowSeconds: 300 },
   signup: { name: 'signup', limit: 5, windowSeconds: 3600 },
+  guest: { name: 'guest', limit: 30, windowSeconds: 3600 },
   passwordReset: { name: 'password-reset', limit: 5, windowSeconds: 3600 },
   emailResend: { name: 'email-resend', limit: 5, windowSeconds: 3600 },
   rfpCreate: { name: 'rfp-create', limit: 20, windowSeconds: 3600 },

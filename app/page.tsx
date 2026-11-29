@@ -19,6 +19,7 @@ import { useRouter } from 'next/navigation';
 import { useStore } from '@/store/useStore';
 import { GURUGRAM_PRESEEDED_VENUES } from '@/data/venues';
 import { IntentHero } from '@/components/landing/IntentHero';
+import { parseIntent } from '@/lib/parseIntent';
 import { BeerQuip } from '@/components/landing/BeerQuip';
 import './landing.css';
 
@@ -241,6 +242,13 @@ export default function HomePage() {
   const startFromIntent = useCallback(
     (text: string) => {
       const q = text.trim() ? `?intent=${encodeURIComponent(text.trim())}` : '';
+      // Parties, dinners and anything we can't place go straight into the
+      // planner — no signup. Sports, trips, gifts and merch use the RFP flow.
+      const cat = text.trim() ? parseIntent(text).category : null;
+      if (currentUser?.role !== 'vendor' && currentUser?.role !== 'admin' && (!cat || cat === 'food')) {
+        router.push(`/plan/new${text.trim() ? `?q=${encodeURIComponent(text.trim())}` : ''}`);
+        return;
+      }
       if (currentUser?.role === 'corporate') {
         router.push(`/corporate/dashboard${q}`);
       } else if (currentUser?.role === 'vendor') {
@@ -264,12 +272,8 @@ export default function HomePage() {
 
   const goPlan = useCallback(() => {
     if (currentUser && currentUser.role !== 'corporate') { router.push(currentUser.role === 'vendor' ? '/vendor/dashboard' : '/admin/polls'); return; }
-    if (currentUser) router.push('/plan/new');
-    else {
-      try { sessionStorage.setItem('coe_after_auth', '/plan/new'); } catch { /* private mode */ }
-      openAuthModal();
-    }
-  }, [currentUser, router, openAuthModal]);
+    router.push('/plan/new');
+  }, [currentUser, router]);
 
   // After signing up / in from "Plan a team party", carry on into the planner.
   useEffect(() => {
@@ -626,7 +630,7 @@ export default function HomePage() {
           </div>
           <div className="tv-cta rv">
             <button type="button" className="btn btn-saffron" onClick={goPlan}>Plan a team party <span className="arr">→</span></button>
-            <span>Free · sign up with your work email and start right away</span>
+            <span>Free · no signup · start in 10 seconds</span>
           </div>
         </div>
       </section>

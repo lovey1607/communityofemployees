@@ -118,6 +118,7 @@ interface COEStore {
   closeAuthModal: () => void;
   hydrateSession: () => Promise<void>;
   loginWithPassword: (email: string, password: string) => Promise<ActionResult>;
+  startGuest: () => Promise<boolean>;
   registerUser: (
     input:
       | { role: 'corporate'; email: string; password: string; name?: string; officeCompanyName?: string }
@@ -303,6 +304,16 @@ export const useStore = create<COEStore>()(
           return fail(message);
         } finally {
           set({ busy: false });
+        }
+      },
+
+      startGuest: async () => {
+        try {
+          const data = await api.post<SessionPayload>('/api/auth/guest');
+          set({ currentUser: data.user, currentCorporateProfile: data.corporateProfile, currentVendorProfile: data.vendorProfile, hydrated: true });
+          return true;
+        } catch {
+          return false;
         }
       },
 
