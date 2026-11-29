@@ -265,8 +265,19 @@ export default function HomePage() {
   const goPlan = useCallback(() => {
     if (currentUser && currentUser.role !== 'corporate') { router.push(currentUser.role === 'vendor' ? '/vendor/dashboard' : '/admin/polls'); return; }
     if (currentUser) router.push('/plan/new');
-    else openAuthModal();
+    else {
+      try { sessionStorage.setItem('coe_after_auth', '/plan/new'); } catch { /* private mode */ }
+      openAuthModal();
+    }
   }, [currentUser, router, openAuthModal]);
+
+  // After signing up / in from "Plan a team party", carry on into the planner.
+  useEffect(() => {
+    if (currentUser?.role !== 'corporate') return;
+    let next: string | null = null;
+    try { next = sessionStorage.getItem('coe_after_auth'); sessionStorage.removeItem('coe_after_auth'); } catch { /* ignore */ }
+    if (next) router.push(next);
+  }, [currentUser, router]);
 
   const goPost = useCallback(() => {
     if (currentUser?.role === 'corporate') router.push('/corporate/dashboard');
@@ -464,6 +475,7 @@ export default function HomePage() {
             </span>
           </a>
           <nav className="nav-links" aria-label="Sections">
+            <a href="#vote" className="nav-hot">🗳 Team vote</a>
             <a href="#how">How it works</a>
             <a href="#sports">Sports</a>
             <a href="#parties">Parties &amp; dining</a>
@@ -471,8 +483,8 @@ export default function HomePage() {
             <a href="#vendors">For vendors</a>
             <a href="#companies">For companies</a>
           </nav>
-          <button type="button" className="btn btn-saffron" onClick={goPost}>
-            {currentUser ? 'Go to my dashboard' : 'Post for your team'} <span className="arr">→</span>
+          <button type="button" className="btn btn-saffron" onClick={currentUser && currentUser.role !== 'corporate' ? goPost : goPlan}>
+            {currentUser && currentUser.role !== 'corporate' ? 'Go to my dashboard' : 'Plan a party'} <span className="arr">→</span>
           </button>
         </div>
       </header>
@@ -566,6 +578,55 @@ export default function HomePage() {
             {HERO_CHIPS.map((c) => (
               <span className="chip" key={c}>{c}</span>
             ))}
+          </div>
+        </div>
+      </section>
+
+
+      {/* ════════ TEAM VOTE (party planner) ════════ */}
+      <section className="tv" id="vote">
+        <div className="wrap">
+          <div className="eyebrow rv">New · Team party planner</div>
+          <h2 className="rv rv-d1">
+            Stop the WhatsApp poll chaos. <span className="hi">Let the team vote in 30 seconds.</span>
+          </h2>
+          <p className="lead rv rv-d2" style={{ marginTop: '1rem' }}>
+            Tell us the occasion, headcount and budget. We shortlist Gurgaon venues with all-in price ranges,
+            your team swipes on their phones — anonymous, no app, no login — and COE gets you the final price for the top 2.
+          </p>
+          <div className="tv-grid">
+            <ol className="tv-steps">
+              {[
+                ['📝', 'Brief', '6 quick taps — occasion, people, budget, date, area, vibe.'],
+                ['🏠', 'Shortlist', '10 matching venues with all-in ranges. Compare, pick 2–4.'],
+                ['🗳', 'Team votes', 'Share a link or QR. Colleagues swipe ✓ / ✗, pick food & drinks.'],
+                ['💰', 'Final price for top 2', 'COE negotiates — exact all-inclusive quote, GST included.'],
+                ['🎉', 'Book with COE', 'One WhatsApp chat and it’s sorted.'],
+              ].map(([ic, h, p], i) => (
+                <li key={h} className={`tv-step rv rv-d${Math.min(i, 3)}`}>
+                  <span className="tv-n">{i + 1}</span>
+                  <span className="tv-ic" aria-hidden="true">{ic}</span>
+                  <div><b>{h}</b><p>{p}</p></div>
+                </li>
+              ))}
+            </ol>
+            <div className="tv-phone rv rv-d2" aria-hidden="true">
+              <div className="tv-screen">
+                <small>Sample · Diwali party · 2 of 3</small>
+                <div className="tv-card tv-back"><span className="tv-tag">Garden · Sohna Rd</span><b>Lawn &amp; Grill</b><span>₹1,800–2,100 /head all-in</span></div>
+                <div className="tv-card">
+                  <span className="tv-tag">Rooftop · Golf Course Rd</span>
+                  <b>Brewery &amp; Kitchen</b>
+                  <span>₹2,350–2,650 /head all-in</span>
+                  <span className="tv-mini">Unlimited beer · 4 starters · mains · dessert</span>
+                </div>
+                <div className="tv-btns"><span>✗</span><span>✓</span></div>
+              </div>
+            </div>
+          </div>
+          <div className="tv-cta rv">
+            <button type="button" className="btn btn-saffron" onClick={goPlan}>Plan a team party <span className="arr">→</span></button>
+            <span>Free · sign up with your work email and start right away</span>
           </div>
         </div>
       </section>

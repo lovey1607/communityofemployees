@@ -213,7 +213,7 @@ export function AuthModal() {
           {mode === 'signin'
             ? 'Currently live in Gurgaon.'
             : mode === 'signup'
-              ? 'Confirm your email, then an admin reviews your account before it goes live.'
+              ? 'Takes 20 seconds — you’re in straight away. No waiting for approval.'
               : "We'll email you a link to set a new password."}
         </p>
 

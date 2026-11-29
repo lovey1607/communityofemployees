@@ -309,7 +309,18 @@ export const useStore = create<COEStore>()(
       registerUser: async (input) => {
         set({ busy: true });
         try {
-          await api.post('/api/auth/signup', input);
+          const data = await api.post<Partial<SessionPayload> & { status?: string }>('/api/auth/signup', input);
+          if (data?.status === 'signed_in' && data.user) {
+            set({
+              currentUser: data.user,
+              currentCorporateProfile: data.corporateProfile ?? null,
+              currentVendorProfile: data.vendorProfile ?? null,
+              authModalOpen: false,
+              hydrated: true,
+            });
+            get().addToast({ type: 'success', title: "You're in 🎉", message: 'Account created — you can start planning right away.' });
+            return ok('Account created. You are signed in.');
+          }
           get().addToast({
             type: 'success',
             title: 'Check your inbox',
