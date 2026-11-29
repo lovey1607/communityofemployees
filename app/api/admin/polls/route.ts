@@ -16,6 +16,7 @@ export const GET = route(async () => {
       id: polls.id, slug: polls.slug, title: polls.title, status: polls.status, closesAt: polls.closesAt, brief: polls.brief,
       expected: polls.expectedHeadcount, createdAt: polls.createdAt, leadSeenAt: polls.leadSeenAt, companyDomain: polls.companyDomain,
       organiserEmail: users.email, company: corporateProfiles.officeCompanyName,
+      organiserName: corporateProfiles.name, organiserMobile: corporateProfiles.mobile,
       responses: sql<number>`(select count(*)::int from ${pollResponses} where ${pollResponses.pollId} = ${polls.id})`,
     })
     .from(polls)

@@ -7,7 +7,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { api, describeApiError } from '@/lib/apiClient';
 import '@/components/plan/plan.css';
 
-interface Row { id: string; slug: string; title: string; status: string; brief: { headcount?: number; occasion?: string }; responses: number; expected: number; organiserEmail: string | null; company: string | null; companyDomain: string; newLead: boolean; createdAt: string }
+interface Row { id: string; slug: string; title: string; status: string; brief: { headcount?: number; occasion?: string }; responses: number; expected: number; organiserEmail: string | null; organiserName: string | null; organiserMobile: string | null; company: string | null; companyDomain: string; newLead: boolean; createdAt: string }
 
 export default function AdminPolls() {
   const [rows, setRows] = useState<Row[] | null>(null);
@@ -31,7 +31,7 @@ export default function AdminPolls() {
               {list.map((r) => (
                 <tr key={r.id}>
                   <td><b>#{r.slug}</b> {r.title}{r.newLead && <> <span className="pp-badge new">New lead</span></>}</td>
-                  <td>{r.company || r.companyDomain}<br /><span className="pp-small pp-muted">{r.organiserEmail}</span></td>
+                  <td>{r.organiserName && r.organiserName !== 'Guest organiser' ? <b>{r.organiserName}</b> : <span className="pp-muted">Guest</span>}{r.organiserMobile ? <> · <a href={`https://wa.me/91${r.organiserMobile}`} target="_blank" rel="noopener noreferrer">+91 {r.organiserMobile}</a></> : null}<br /><span className="pp-small pp-muted">{r.company || (r.companyDomain?.startsWith('guest.') ? 'no company given' : r.companyDomain)}{r.organiserEmail && !r.organiserEmail.includes('@guest.') ? ` · ${r.organiserEmail}` : ''}</span></td>
                   <td><span className={`pp-badge ${r.status === 'live' ? 'live' : r.status === 'closed' ? 'closed' : ''}`}>{r.status}</span></td>
                   <td>{r.responses}/{r.expected}</td>
                   <td className="pp-small">{new Date(r.createdAt).toLocaleDateString('en-IN')}</td>

@@ -12,7 +12,8 @@ export function TopBar() {
   return (
     <header className="pp-top">
       <div className="pp-wrap">
-        <Link href="/" className="pp-brand"><b>COE</b> Party planner</Link>
+        {/* Full page load, so the homepage always gets its own (current) styles. */}
+        <a href="/" className="pp-brand"><b>COE</b> Party planner</a>
         <span className="sp" />
         <Link href="/plan" className="pp-link">My plans</Link>
       </div>
