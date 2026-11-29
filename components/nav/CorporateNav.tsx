@@ -117,6 +117,9 @@ export function CorporateNav() {
 
       {/* Right: Quick Actions, Profile & Logout */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <Link href="/plan" className="btn-primary" style={{ padding: '8px 16px', fontSize: 13, textDecoration: 'none', background: '#FF6B2C' }}>
+          🗳 Team party vote
+        </Link>
         <button
           onClick={() => openModal()}
           className="btn-primary"

@@ -222,7 +222,7 @@ function mapSrc(lat: number, lng: number, pad: number) {
 
 export default function HomePage() {
   const router = useRouter();
-  const { currentUser, openAuthModal } = useStore();
+  const { currentUser, openAuthModal, startGuest } = useStore();
 
   const [mood, setMood] = useState<Mood>('none');
   const [scrolled, setScrolled] = useState(false);
@@ -270,10 +270,27 @@ export default function HomePage() {
     [currentUser, router, openAuthModal]
   );
 
-  const goPlan = useCallback(() => {
+  // Party planner — no signup; a guest session starts on the first screen.
+  const goPlan = useCallback((q?: string) => {
     if (currentUser && currentUser.role !== 'corporate') { router.push(currentUser.role === 'vendor' ? '/vendor/dashboard' : '/admin/polls'); return; }
-    router.push('/plan/new');
+    router.push(`/plan/new${q ? `?q=${encodeURIComponent(q)}` : ''}`);
   }, [currentUser, router]);
+
+  // Sports leagues, outings, gifts: the RFP flow. Logged-out visitors get a
+  // guest session first, so they fill in details instead of a signup form.
+  const goRfp = useCallback(async (intent?: string) => {
+    const q = intent ? `?intent=${encodeURIComponent(intent)}` : '';
+    if (currentUser?.role === 'vendor') { router.push('/vendor/dashboard'); return; }
+    if (currentUser?.role === 'admin') { router.push('/admin/dashboard'); return; }
+    if (!currentUser && !(await startGuest())) { openAuthModal(); return; }
+    router.push(`/corporate/dashboard${q}`);
+  }, [currentUser, router, startGuest, openAuthModal]);
+
+  // Venues and suppliers still register properly (GSTIN + review).
+  const goVendor = useCallback(() => {
+    if (currentUser?.role === 'vendor') router.push('/vendor/dashboard');
+    else openAuthModal();
+  }, [currentUser, router, openAuthModal]);
 
   // After signing up / in from "Plan a team party", carry on into the planner.
   useEffect(() => {
@@ -487,7 +504,8 @@ export default function HomePage() {
             <a href="#vendors">For vendors</a>
             <a href="#companies">For companies</a>
           </nav>
-          <button type="button" className="btn btn-saffron" onClick={currentUser && currentUser.role !== 'corporate' ? goPost : goPlan}>
+          {!currentUser && <button type="button" className="nav-signin" onClick={openAuthModal}>Sign in</button>}
+          <button type="button" className="btn btn-saffron" onClick={() => (currentUser && currentUser.role !== 'corporate' ? goPost() : goPlan())}>
             {currentUser && currentUser.role !== 'corporate' ? 'Go to my dashboard' : 'Plan a party'} <span className="arr">→</span>
           </button>
         </div>
@@ -516,8 +534,8 @@ export default function HomePage() {
               Shortlist → your team votes → final price for your top 2. Bas ho gaya.
             </p>
             <div className="rv rv-d2" style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center', margin: '18px 0 6px' }}>
-              <button type="button" className="btn btn-saffron" onClick={goPlan}>Plan a team party <span className="arr">→</span></button>
-              <button type="button" className="btn" style={{ background: '#fff', border: '1.5px solid var(--line)' }} onClick={goPost}>Post a requirement</button>
+              <button type="button" className="btn btn-saffron" onClick={() => goPlan()}>Plan a team party <span className="arr">→</span></button>
+              <button type="button" className="btn" style={{ background: '#fff', border: '1.5px solid var(--line)' }} onClick={() => void goRfp()}>Sports, outings &amp; more</button>
             </div>
             <BeerQuip />
           </div>
@@ -629,7 +647,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="tv-cta rv">
-            <button type="button" className="btn btn-saffron" onClick={goPlan}>Plan a team party <span className="arr">→</span></button>
+            <button type="button" className="btn btn-saffron" onClick={() => goPlan()}>Plan a team party <span className="arr">→</span></button>
             <span>Free · no signup · start in 10 seconds</span>
           </div>
         </div>
@@ -669,7 +687,7 @@ export default function HomePage() {
                   : 'Both roads lead to the same place: you post once, venues bid live, you choose. But how we say it depends on how your week’s going.'}
               </p>
               <div className="branch-cta">
-                <button type="button" className="btn btn-primary swap" onClick={goPost}>
+                <button type="button" className="btn btn-primary swap" onClick={() => (mood === 'a' ? void goRfp() : goPlan())}>
                   {branch ? branch.cta : 'Post a requirement'} <span className="arr">→</span>
                 </button>
                 <a href="#calc" className="btn btn-ghost" >
@@ -910,8 +928,8 @@ export default function HomePage() {
                     <span key={t}>{t}</span>
                   ))}
                 </div>
-                <button type="button" className="occ-cta" onClick={goPost}>
-                  Post this <span className="arr">→</span>
+                <button type="button" className="occ-cta" onClick={() => goPlan(o.title)}>
+                  Plan this <span className="arr">→</span>
                 </button>
               </div>
             ))}
@@ -1063,8 +1081,11 @@ export default function HomePage() {
                 actual quotes depend on date, area and what you ask for. Savings shown as a 5–15% band — real
                 bids have landed both above and below it.
               </p>
-              <button type="button" className="btn" onClick={goPost}>
-                Post this requirement <span className="arr">→</span>
+              <button type="button" className="btn" onClick={() => {
+                const line = `${config.label} for ${headcount} people, ${budgetPerHead} per head`;
+                if (cat === 'party' || cat === 'dinner') goPlan(line); else void goRfp(line);
+              }}>
+                {cat === 'party' || cat === 'dinner' ? 'See matching venues' : 'Post this requirement'} <span className="arr">→</span>
               </button>
             </div>
           </div>
@@ -1160,7 +1181,7 @@ export default function HomePage() {
                 className="btn btn-primary"
                 onClick={() => {
                   say('Venue registration: GSTIN + admin review, then you can bid on every post in your hub.');
-                  goPost();
+                  goVendor();
                 }}
               >
                 Register as a vendor <span className="arr">→</span>
@@ -1215,8 +1236,8 @@ export default function HomePage() {
               <li>Free for teams. Your colleagues vote anonymously; you get the final price for your top 2.</li>
             </ul>
             <div style={{ marginTop: '1.5rem' }} className="rv rv-d3">
-              <button type="button" className="btn btn-primary" onClick={goPost}>
-                Post for my company <span className="arr">→</span>
+              <button type="button" className="btn btn-primary" onClick={() => goPlan()}>
+                Plan a team party <span className="arr">→</span>
               </button>
             </div>
           </div>
@@ -1275,8 +1296,8 @@ export default function HomePage() {
                 : 'Tell us category, headcount, date and rough budget. Venues near your office will bid. You’ll be the person who “just sorted it”, and nobody needs to know it took two minutes.'}
             </p>
             <div style={{ display: 'flex', gap: '.8rem', flexWrap: 'wrap', justifyContent: 'center' }}>
-              <button type="button" className="btn btn-primary" onClick={goPost}>
-                Post for my team <span className="arr">→</span>
+              <button type="button" className="btn btn-primary" onClick={() => (mood === 'a' ? void goRfp() : goPlan())}>
+                {mood === 'a' ? 'Post my league' : 'Plan a team party'} <span className="arr">→</span>
               </button>
               <button
                 type="button"

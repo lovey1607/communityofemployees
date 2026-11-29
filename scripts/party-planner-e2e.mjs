@@ -60,6 +60,8 @@ try {
   ok('compare: side-by-side table for 3', (await o.$$eval('.pp-compare thead td', (e) => e.length)) === 3);
   await o.click('.pp-dock button:has-text("Send top 3")'); await o.waitForURL(/\/vote$/); await o.waitForSelector('.pp-mode');
   await o.click('.pp-mode button:has-text("Company email")');
+  await o.fill('input[aria-label="Your name"]', 'Test Organiser');
+  await o.fill('input[aria-label="WhatsApp number"]', '9876543210');
   await o.screenshot({ path: `${OUT}05-vote-setup.png`, fullPage: true });
   await o.click('button:has-text("Start the vote")'); await o.waitForURL(/\/share$/); await o.waitForSelector('.pp-qr img');
   await o.screenshot({ path: `${OUT}06-share.png`, fullPage: true });

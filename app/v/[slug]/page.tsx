@@ -217,7 +217,7 @@ export default function VotePage() {
           <h1>{done?.updated ? 'Vote updated' : 'Thanks — vote in!'}</h1>
           <p className="sub">{done ? done.responses : poll.responses} of ~{done ? done.expected : poll.expected} have voted. You can change your answers until voting closes.</p>
           <button type="button" className="pp-btn ghost" onClick={() => { setHistory([]); setStep(flow[0] ?? 'intro'); }}>Change my answers</button>
-          <a className="pp-small" href="/" style={{ marginTop: 18 }}>Planning your own team event? →</a>
+          <a className="pp-small" href="/plan/new" style={{ marginTop: 18 }}>Planning your own team event? →</a>
         </div>
       )}
     </Shell>

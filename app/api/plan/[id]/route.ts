@@ -7,7 +7,7 @@ import { isGuestDomain } from '@/lib/guest';
 import { eq } from 'drizzle-orm';
 import { z } from 'zod';
 import { db } from '@/lib/db';
-import { pollOptions, polls } from '@/lib/db/schema';
+import { corporateProfiles, pollOptions, polls } from '@/lib/db/schema';
 import { newId } from '@/lib/server/crypto';
 import { requireUser } from '@/lib/server/guards';
 import { assertSameOrigin, badRequest, conflict, jsonOk, parseJson, route } from '@/lib/server/http';
@@ -40,6 +40,7 @@ export const GET = route(async (_req: Request, ctx: Ctx) => {
       companyDomain: poll.companyDomain, publishedAt: poll.publishedAt, closedAt: poll.closedAt,
     },
     approval: caller.user.approvalStatus,
+    contact: await contactFor(caller.user.id),
     recommendations: poll.status === 'draft' ? recommend(brief, viewer) : [],
     options, results, offers,
     voteUrl: `${env.appUrl}/v/${poll.slug}`,
@@ -58,7 +59,20 @@ const putSchema = z.object({
   questions: questionsSchema.optional(),
   closesInHours: z.number().int().min(1).max(24 * 14).optional(),
   expectedHeadcount: z.number().int().min(1).max(1000).optional(),
+  contact: z.object({
+    name: z.string().trim().min(2, 'Add your name').max(80),
+    mobile: z.string().trim().transform((v) => v.replace(/[\s-]/g, '').replace(/^(\+91|91|0)(?=\d{10}$)/, '')).pipe(z.string().regex(/^[6-9]\d{9}$/, 'Enter a 10-digit Indian mobile number')),
+    company: z.string().trim().max(120).optional(),
+    email: z.union([z.literal(''), z.string().trim().toLowerCase().email('Enter a valid email')]).optional(),
+  }).optional(),
 });
+
+async function contactFor(userId: string) {
+  const [p] = await db.select().from(corporateProfiles).where(eq(corporateProfiles.userId, userId)).limit(1);
+  if (!p) return { name: '', mobile: '', company: '', email: '' };
+  const email = isGuestDomain(p.email.split('@')[1]) ? '' : p.email;
+  return { name: p.name === 'Guest organiser' ? '' : p.name, mobile: p.mobile, company: p.officeCompanyName, email };
+}
 
 export const PUT = route(async (request: Request, ctx: Ctx) => {
   assertSameOrigin(request);
@@ -73,6 +87,13 @@ export const PUT = route(async (request: Request, ctx: Ctx) => {
   if (body.votingMode) patch.votingMode = body.votingMode;
   if (body.questions) patch.questions = body.questions;
   if (body.expectedHeadcount) patch.expectedHeadcount = body.expectedHeadcount;
+  if (body.contact) {
+    const c = body.contact;
+    const set: Partial<typeof corporateProfiles.$inferInsert> = { name: c.name, mobile: c.mobile, updatedAt: new Date() };
+    if (c.company !== undefined) set.officeCompanyName = c.company;
+    if (c.email) set.email = c.email;
+    await db.update(corporateProfiles).set(set).where(eq(corporateProfiles.userId, caller.user.id));
+  }
   if (body.closesInHours) patch.closesAt = new Date(Date.now() + body.closesInHours * 3600_000);
   await db.update(polls).set(patch).where(eq(polls.id, poll.id));
   if (body.options) {

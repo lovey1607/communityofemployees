@@ -13,6 +13,8 @@ interface Payload {
   approval: string;
   options: PublicOption[];
   emailReady: boolean;
+  guest?: boolean;
+  contact: { name: string; mobile: string; company: string; email: string };
 }
 
 const Q_LABELS: [keyof PollQuestions, string, string, boolean][] = [
@@ -37,20 +39,22 @@ export default function VoteSetupPage() {
   const [expected, setExpected] = useState(40);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const [c, setC] = useState({ name: '', mobile: '', company: '', email: '' });
 
   useEffect(() => {
     if (!ready) return;
     api.get<Payload>(`/api/plan/${id}`).then((x) => {
       if (x.plan.status !== 'draft') { router.replace(`/plan/${id}/share`); return; }
       if (x.options.length < 2) { router.replace(`/plan/${id}/options`); return; }
-      setD(x); setMode(x.emailReady ? x.plan.votingMode : 'open'); setQ(x.plan.questions); setExpected(x.plan.expectedHeadcount || x.plan.brief.headcount);
+      setD(x); setMode(x.emailReady ? x.plan.votingMode : 'open'); setQ(x.plan.questions); setExpected(x.plan.expectedHeadcount || x.plan.brief.headcount); if (x.contact) setC(x.contact);
     }).catch((e) => setErr(describeApiError(e)));
   }, [ready, id, router]);
 
   async function publish() {
+    if (c.name.trim().length < 2 || c.mobile.replace(/\D/g, '').length < 10) { setErr('Add your name and WhatsApp number — COE sends the final prices there.'); return; }
     setBusy(true); setErr(null);
     try {
-      await api.put(`/api/plan/${id}`, { votingMode: mode, questions: q, closesInHours: hours, expectedHeadcount: expected });
+      await api.put(`/api/plan/${id}`, { votingMode: mode, questions: q, closesInHours: hours, expectedHeadcount: expected, contact: c });
       await api.post(`/api/plan/${id}/publish`);
       router.push(`/plan/${id}/share`);
     } catch (e) { setErr(describeApiError(e)); setBusy(false); }
@@ -105,6 +109,14 @@ export default function VoteSetupPage() {
             <ul className="pp-small pp-muted" style={{ margin: '10px 0 0', paddingLeft: 18 }}>
               {d?.options.map((o) => <li key={o.packageId}>{o.label} — {rangeLabel(o.priceRange)}</li>)}
             </ul>
+          </div>
+          <div className="pp-card" style={{ display: 'grid', gap: 10 }}>
+            <b>Your details</b>
+            <span className="pp-small pp-muted" style={{ marginTop: -6 }}>Only COE sees these — to send you the final prices for your top 2. Your team never sees them.</span>
+            <input className="pp-input" aria-label="Your name" placeholder="Your name" autoComplete="name" value={c.name} onChange={(e) => setC({ ...c, name: e.target.value })} />
+            <input className="pp-input" aria-label="WhatsApp number" placeholder="WhatsApp number (10 digits)" inputMode="tel" autoComplete="tel" value={c.mobile} onChange={(e) => setC({ ...c, mobile: e.target.value })} />
+            <input className="pp-input" aria-label="Company" placeholder="Company (optional)" autoComplete="organization" value={c.company} onChange={(e) => setC({ ...c, company: e.target.value })} />
+            {d?.guest && <input className="pp-input" aria-label="Work email" type="email" placeholder="Work email (optional)" autoComplete="email" value={c.email} onChange={(e) => setC({ ...c, email: e.target.value })} />}
           </div>
           {pending && <div className="pp-banner"><span>⏳</span><div><b>Waiting for COE to verify your account.</b> You can save these settings; the vote link goes live once you&apos;re approved (usually a few hours).</div></div>}
           {err && <p role="alert" className="pp-banner" style={{ background: 'var(--status-danger-soft)' }}>{err}</p>}

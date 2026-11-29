@@ -585,3 +585,4 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0;font-size:.88rem;color:
 .nav .logo>span:last-child{white-space:nowrap}
 @media (max-width:1400px){.nav-links{gap:1.05rem;font-size:.88rem}.nav-links a:nth-child(5){display:none}}
 @media (max-width:480px){.nav .logo>span:last-child{white-space:normal}}
+.nav-signin{background:none;border:0;font:600 .9rem var(--font-body);color:var(--ink-2);cursor:pointer;padding:.4rem .2rem;white-space:nowrap;margin-left:auto;margin-right:-.4rem}.nav-signin:hover{color:var(--ink)}
