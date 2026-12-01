@@ -53,12 +53,10 @@
    the wordmark loses its second line, rather than the whole bar wrapping. */
 @media (max-width:1180px){
   .nav-links{gap:1rem;font-size:.85rem}
-  .nav-links a:nth-child(6){display:none}
   .logo{font-size:1.02rem}
   .logo small{display:none}
 }
 @media (max-width:1010px){
-  .nav-links a:nth-child(3){display:none}
   .nav .btn{padding:.6rem .9rem;font-size:.85rem}
 }
 @media (max-width:480px){.nav .btn{padding:.55rem .8rem;font-size:.78rem}.logo small{display:none}.logo{font-size:.95rem;white-space:nowrap;min-width:0}.nav .logo span:last-child{font-size:.74rem;line-height:1.1;white-space:normal;max-width:100px}.nav .wrap{gap:.5rem}.nav .logo-badge{flex:none}.chip:nth-child(n+6){display:none}.branch-switch{display:flex;flex-wrap:wrap;border-radius:18px}.branch-switch button{flex:1;text-align:center}}
@@ -583,7 +581,7 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0;font-size:.88rem;color:
 
 /* Wordmark never wraps; the nav drops links first. */
 .nav .logo>span:last-child{white-space:nowrap}
-@media (max-width:1400px){.nav-links{gap:1.05rem;font-size:.88rem}.nav-links a:nth-child(5){display:none}}
+
 @media (max-width:480px){.nav .logo>span:last-child{white-space:normal}}
 .nav-signin{background:none;border:0;font:600 .9rem var(--font-body);color:var(--ink-2);cursor:pointer;padding:.4rem .2rem;white-space:nowrap;margin-left:auto;margin-right:-.4rem}.nav-signin:hover{color:var(--ink)}
 
@@ -598,3 +596,23 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0;font-size:.88rem;color:
 .hv-wa{background:#25D366;color:#fff;border:0;text-decoration:none;font-weight:700}
 .hv-wa:hover{background:#1EBE5A;color:#fff}
 .hv-more{background:none;border:0;color:var(--ink-2);font:600 .85rem var(--font-body);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* Header: 5 links; fewer as space runs out. Hero: tight, so the team-vote card sits above the fold. */
+@media (max-width:1100px){.nav-links a:nth-child(4){display:none}}
+@media (max-width:960px){.nav-links a:nth-child(2){display:none}}
+.landing .hero{padding:clamp(1rem,2.4vw,1.8rem) 0 clamp(2rem,4vw,3rem)}
+.landing .hero-top{margin-bottom:1rem}
+.landing .live-pill{margin-bottom:.8rem}
+.landing .intent{gap:.4rem}
+@media (max-width:620px){
+  .landing .hero{padding-top:.8rem}
+  .hero-vote{margin-top:14px;padding:16px 14px 12px;border-radius:20px}
+  .hv-steps li{font-size:.8rem;padding:.28rem .6rem}
+  .hv-btns{flex-direction:column;width:100%}
+  .hv-btns .btn{width:100%;justify-content:center}
+  .nav-signin{font-size:.8rem;margin-right:-.2rem}
+  .nav .btn .arr{display:none}
+}
+/* Reserve chip space only once someone is typing. */
+.landing .intent-chips:not(.on){min-height:0;height:0;overflow:hidden}
+@media (max-width:620px){.landing .live-pill{margin-bottom:.5rem}.landing .hero-top{margin-bottom:.6rem}}

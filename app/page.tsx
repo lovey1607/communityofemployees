@@ -503,9 +503,7 @@ export default function HomePage() {
             <a href="#how">How it works</a>
             <a href="#sports">Sports</a>
             <a href="#parties">Parties &amp; dining</a>
-            <a href="#calc">Cost calculator</a>
             <a href="#vendors">For vendors</a>
-            <a href="#companies">For companies</a>
           </nav>
           {!currentUser && <button type="button" className="nav-signin" onClick={openAuthModal}>Sign in</button>}
           <button type="button" className="btn btn-saffron" onClick={() => (currentUser && currentUser.role !== 'corporate' ? goPost() : goPlan())}>
