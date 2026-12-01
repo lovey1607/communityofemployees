@@ -5,6 +5,8 @@
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { api, describeApiError } from '@/lib/apiClient';
+import { go } from '@/lib/whatsapp';
+import { WhatsAppFab } from '@/components/WhatsAppFab';
 import { DEFAULT_QUESTIONS, rangeLabel, type PollQuestions, type PublicOption } from '@/lib/data/planner-types';
 import { Steps, TopBar, useOrganiser } from '@/components/plan/PlanUI';
 
@@ -56,7 +58,7 @@ export default function VoteSetupPage() {
     try {
       await api.put(`/api/plan/${id}`, { votingMode: mode, questions: q, closesInHours: hours, expectedHeadcount: expected, contact: c });
       await api.post(`/api/plan/${id}/publish`);
-      router.push(`/plan/${id}/share`);
+      go(`/plan/${id}/share`);
     } catch (e) { setErr(describeApiError(e)); setBusy(false); }
   }
   const pending = d && d.approval !== 'approved';
@@ -122,9 +124,10 @@ export default function VoteSetupPage() {
           {err && <p role="alert" className="pp-banner" style={{ background: 'var(--status-danger-soft)' }}>{err}</p>}
         </div>
       </main>
+      <WhatsAppFab compact text={`Hi COE, I'm setting up a team vote for our party. Can you help?`} />
       <div className="pp-dock">
         <div className="pp-wrap pp-narrow">
-          <button type="button" className="pp-btn ghost" onClick={() => router.push(`/plan/${id}/options`)}>Back</button>
+          <button type="button" className="pp-btn ghost" onClick={() => go(`/plan/${id}/options`)}>Back</button>
           <span className="grow" />
           {pending
             ? <button type="button" className="pp-btn dark" disabled={busy} onClick={async () => { setBusy(true); try { await api.put(`/api/plan/${id}`, { votingMode: mode, questions: q, closesInHours: hours, expectedHeadcount: expected }); setErr('Saved. We will email you when you are verified.'); } catch (e) { setErr(describeApiError(e)); } setBusy(false); }}>Save settings</button>

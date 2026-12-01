@@ -187,6 +187,6 @@ export async function offersFor(pollId: string, viewer: Viewer): Promise<FinalOf
 }
 
 export function whatsappNumber(): string | null {
-  const n = (process.env.COE_WHATSAPP_NUMBER ?? '').replace(/\D/g, '');
+  const n = (process.env.COE_WHATSAPP_NUMBER || '918287773077').replace(/\D/g, '');
   return n.length >= 10 ? n : null;
 }

@@ -373,3 +373,13 @@ label { color: var(--ink-2); }
 @media (prefers-reduced-motion:reduce){
   .qr-card,.qr-pill,.qr-next{transition:none}
 }
+
+/* Floating WhatsApp contact */
+.wa-fab{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:999px;background:#25D366;color:#fff;text-decoration:none;box-shadow:0 12px 30px -10px rgba(18,140,70,.65);font-family:inherit;transition:transform .2s ease}
+.wa-fab:hover{transform:translateY(-2px)}
+.wa-fab span{display:grid;line-height:1.15}
+.wa-fab b{font-size:14px}
+.wa-fab small{font-size:12px;opacity:.92}
+.wa-fab.compact{bottom:96px}
+@media (max-width:560px){.wa-fab{right:12px;bottom:12px;padding:12px}.wa-fab span{display:none}.wa-fab.compact{bottom:92px}}
+@media print{.wa-fab{display:none}}

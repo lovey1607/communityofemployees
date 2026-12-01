@@ -586,3 +586,15 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0;font-size:.88rem;color:
 @media (max-width:1400px){.nav-links{gap:1.05rem;font-size:.88rem}.nav-links a:nth-child(5){display:none}}
 @media (max-width:480px){.nav .logo>span:last-child{white-space:normal}}
 .nav-signin{background:none;border:0;font:600 .9rem var(--font-body);color:var(--ink-2);cursor:pointer;padding:.4rem .2rem;white-space:nowrap;margin-left:auto;margin-right:-.4rem}.nav-signin:hover{color:var(--ink)}
+
+/* Hero: team vote first */
+.hero-vote{margin:22px auto 6px;max-width:640px;background:linear-gradient(135deg,#fff,#FFF4E8);border:1.5px solid #F7C9A4;border-radius:24px;padding:18px 20px 14px;box-shadow:0 20px 50px -30px rgba(255,107,44,.55);display:grid;gap:10px;justify-items:center;text-align:center}
+.hv-badge{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#C2410C;background:#FFE7D3;padding:.3rem .7rem;border-radius:999px}
+.hv-title{font-family:var(--font-display);font-size:clamp(1.25rem,2.6vw,1.65rem);line-height:1.15}
+.hv-steps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;counter-reset:hv}
+.hv-steps li{counter-increment:hv;font-size:.86rem;font-weight:600;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:.32rem .7rem}
+.hv-steps li::before{content:counter(hv);display:inline-grid;place-items:center;width:18px;height:18px;margin-right:6px;border-radius:50%;background:var(--ink,#1c1917);color:#fff;font-size:.7rem}
+.hv-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:4px}
+.hv-wa{background:#25D366;color:#fff;border:0;text-decoration:none;font-weight:700}
+.hv-wa:hover{background:#1EBE5A;color:#fff}
+.hv-more{background:none;border:0;color:var(--ink-2);font:600 .85rem var(--font-body);cursor:pointer;text-decoration:underline;text-underline-offset:3px}

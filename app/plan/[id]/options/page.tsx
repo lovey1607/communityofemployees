@@ -5,11 +5,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { api, describeApiError } from '@/lib/apiClient';
+import { go } from '@/lib/whatsapp';
+import { WhatsAppFab } from '@/components/WhatsAppFab';
 import { rangeLabel, type Brief, type PublicOption } from '@/lib/data/planner-types';
 import { PriceNote, Steps, TIER_LABEL, TopBar, coverFor, useOrganiser } from '@/components/plan/PlanUI';
 
 interface PlanPayload {
-  plan: { id: string; status: string; brief: Brief; title: string };
+  plan: { id: string; slug?: string; status: string; brief: Brief; title: string };
   recommendations: PublicOption[];
   options: PublicOption[];
 }
@@ -49,11 +51,14 @@ export default function OptionsPage() {
 
   async function next() {
     setBusy(true); setErr(null);
-    try { await api.put(`/api/plan/${id}`, { options: picked }); router.push(`/plan/${id}/vote`); }
+    try { await api.put(`/api/plan/${id}`, { options: picked }); go(`/plan/${id}/vote`); }
     catch (e) { setErr(describeApiError(e)); setBusy(false); }
+    // Never leave the button stuck if the next page is slow to open.
+    setTimeout(() => setBusy(false), 8000);
   }
 
   const b = data?.plan.brief;
+  const waText = `Hi COE, I'm planning a team party${b ? ` — ${b.headcount} people, ₹${b.budgetMin}–${b.budgetMax}/head` : ''}. Shortlist: ${chosen.length ? chosen.map((o) => o.label).join(' / ') : 'not yet'}. Can you help? (plan ${data?.plan.slug ?? ''})`;
   return (
     <>
       <TopBar />
@@ -124,14 +129,16 @@ export default function OptionsPage() {
           </div>
         )}
       </main>
+      <WhatsAppFab compact text={waText} />
       <div className="pp-dock">
+        {err && <div className="pp-wrap"><p role="alert" className="pp-banner" style={{ background: 'var(--status-danger-soft)', margin: '0 0 8px', width: '100%' }}>{err}</p></div>}
         <div className="pp-wrap">
           <div className="grow">
             <div className="pp-small" style={{ fontWeight: 700 }}>{picked.length} shortlisted <span className="pp-muted" style={{ fontWeight: 500 }}>· pick 2–5</span></div>
             <div className="pp-tray">{chosen.map((o) => <span key={o.packageId}>{o.label.split('·')[0].trim()}</span>)}</div>
           </div>
           {picked.length >= 2 && <button type="button" className="pp-btn ghost" onClick={() => setCompare(!compare)}>{compare ? 'Cards' : 'Compare'}</button>}
-          <button type="button" className="pp-btn primary" disabled={picked.length < 2 || busy} onClick={next}>Send top {picked.length || 3} to the team →</button>
+          <button type="button" className="pp-btn primary" disabled={picked.length < 2 || busy} onClick={next}>{busy ? 'Opening…' : `Send top ${picked.length || 3} to the team →`}</button>
         </div>
       </div>
     </>

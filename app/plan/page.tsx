@@ -2,6 +2,7 @@
 // app/plan/page.tsx — organiser home: verification status, start a new plan,
 // and every plan with where it stands.
 
+import { WhatsAppFab } from '@/components/WhatsAppFab';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { api } from '@/lib/apiClient';
@@ -25,6 +26,7 @@ export default function PlanHome() {
   return (
     <>
       <TopBar />
+      <WhatsAppFab text="Hi COE, I want to plan a team party. Can you help?" />
       <main className="pp-wrap" style={{ paddingBottom: 60 }}>
         <section className="pp-hero">
           <p className="pp-kicker">Team party planner</p>

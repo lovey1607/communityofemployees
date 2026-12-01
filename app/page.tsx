@@ -19,6 +19,8 @@ import { useRouter } from 'next/navigation';
 import { useStore } from '@/store/useStore';
 import { GURUGRAM_PRESEEDED_VENUES } from '@/data/venues';
 import { IntentHero } from '@/components/landing/IntentHero';
+import { WhatsAppFab } from '@/components/WhatsAppFab';
+import { COE_WHATSAPP_DISPLAY, waLink } from '@/lib/whatsapp';
 import { parseIntent } from '@/lib/parseIntent';
 import { BeerQuip } from '@/components/landing/BeerQuip';
 import './landing.css';
@@ -485,6 +487,7 @@ export default function HomePage() {
 
   return (
     <div className="landing">
+      <WhatsAppFab />
       {/* ════════ NAV ════════ */}
       <header className={`nav${scrolled ? ' scrolled' : ''}`}>
         <div className="wrap">
@@ -506,7 +509,7 @@ export default function HomePage() {
           </nav>
           {!currentUser && <button type="button" className="nav-signin" onClick={openAuthModal}>Sign in</button>}
           <button type="button" className="btn btn-saffron" onClick={() => (currentUser && currentUser.role !== 'corporate' ? goPost() : goPlan())}>
-            {currentUser && currentUser.role !== 'corporate' ? 'Go to my dashboard' : 'Plan a party'} <span className="arr">→</span>
+            {currentUser && currentUser.role !== 'corporate' ? 'Go to my dashboard' : 'Start a team vote'} <span className="arr">→</span>
           </button>
         </div>
       </header>
@@ -530,12 +533,20 @@ export default function HomePage() {
                   typed itself, which no amount of explanatory copy achieves. */}
               <IntentHero onStart={startFromIntent} />
             </h1>
-            <p className="lead rv rv-d2 intent-lead">
-              Shortlist → your team votes → final price for your top 2. Bas ho gaya.
-            </p>
-            <div className="rv rv-d2" style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center', margin: '18px 0 6px' }}>
-              <button type="button" className="btn btn-saffron" onClick={() => goPlan()}>Plan a team party <span className="arr">→</span></button>
-              <button type="button" className="btn" style={{ background: '#fff', border: '1.5px solid var(--line)' }} onClick={() => void goRfp()}>Sports, outings &amp; more</button>
+            <div className="hero-vote rv rv-d2">
+              <span className="hv-badge">🗳 New · Team vote</span>
+              <b className="hv-title">Let your team vote on the party. Free.</b>
+              <ol className="hv-steps">
+                <li>Pick 2–3 venues</li>
+                <li>Share one link</li>
+                <li>Team swipes ✓ / ✗</li>
+                <li>Final price for the top 2</li>
+              </ol>
+              <div className="hv-btns">
+                <button type="button" className="btn btn-saffron" onClick={() => goPlan()}>Start a team vote <span className="arr">→</span></button>
+                <a className="btn hv-wa" href={waLink('Hi COE, I want to plan a team party. Can you help?')} target="_blank" rel="noopener noreferrer">💬 WhatsApp {COE_WHATSAPP_DISPLAY}</a>
+              </div>
+              <button type="button" className="hv-more" onClick={() => void goRfp()}>Sports, outings &amp; more →</button>
             </div>
             <BeerQuip />
           </div>
@@ -648,6 +659,7 @@ export default function HomePage() {
           </div>
           <div className="tv-cta rv">
             <button type="button" className="btn btn-saffron" onClick={() => goPlan()}>Plan a team party <span className="arr">→</span></button>
+            <a className="btn hv-wa" href={waLink('Hi COE, I want to plan a team party. Can you help?')} target="_blank" rel="noopener noreferrer">💬 WhatsApp {COE_WHATSAPP_DISPLAY}</a>
             <span>Free · no signup · start in 10 seconds</span>
           </div>
         </div>

@@ -3,12 +3,14 @@
 // the landing-page sentence box (?q=) through lib/parseIntent. ?edit=<id>
 // reopens an existing draft.
 
+import { WhatsAppFab } from '@/components/WhatsAppFab';
 import { Suspense, useEffect, useMemo, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { api, describeApiError } from '@/lib/apiClient';
 import { parseIntent } from '@/lib/parseIntent';
 import { HUBS, OCCASIONS, TIME_WINDOWS, inr, type Brief } from '@/lib/data/planner-types';
 import { Steps, TopBar, useOrganiser } from '@/components/plan/PlanUI';
+import { go } from '@/lib/whatsapp';
 
 const DEFAULT: Brief = {
   title: '', occasion: 'team_dinner', headcount: 40, budgetMin: 1500, budgetMax: 3000, date: '',
@@ -145,8 +147,8 @@ function Wizard() {
   async function finish() {
     setBusy(true); setErr(null);
     try {
-      if (editId) { await api.put(`/api/plan/${editId}`, { brief: b, title: b.title }); router.push(`/plan/${editId}/options`); }
-      else { const d = await api.post<{ id: string }>('/api/plan', { brief: b }); router.push(`/plan/${d.id}/options`); }
+      if (editId) { await api.put(`/api/plan/${editId}`, { brief: b, title: b.title }); go(`/plan/${editId}/options`); }
+      else { const d = await api.post<{ id: string }>('/api/plan', { brief: b }); go(`/plan/${d.id}/options`); }
     } catch (e) { setErr(describeApiError(e)); setBusy(false); }
   }
 
@@ -154,6 +156,7 @@ function Wizard() {
   return (
     <>
       <TopBar />
+      <WhatsAppFab text="Hi COE, I want to plan a team party. Can you help?" />
       <main className="pp-wrap pp-narrow pp-wizard">
         <Steps id={editId ?? undefined} at="brief" />
         {user && user.role === 'corporate' && (user as { approvalStatus?: string }).approvalStatus === 'pending' && (
